@@ -55,8 +55,7 @@ function Settings({ save, update }: Common) {
 const passed = (save: Save, i: number) => i < 0 || (save.stars[levels[i].id] ?? 0) > 0;
 const nextLevel = (save: Save) => Math.max(0, levels.findIndex((_, i) => !passed(save, i)));
 
-function LevelMap(c: Common) {
-  const { save, go } = c;
+function LevelMap({ save, go }: Common) {
   const total = levels.reduce((n, l) => n + (save.stars[l.id] ?? 0), 0);
   return (
     <main className="page">
@@ -66,7 +65,7 @@ function LevelMap(c: Common) {
           <h2>Chương {k + 1}: {name}</h2>
           <div className="map">
             {levels.map((l, i) => l.chapter === k + 1 && (
-              <button key={l.id} disabled={!save.unlock && !passed(save, i - 1) && !passed(save, i)} onClick={() => go({ name: 'play', level: l })}>
+              <button key={l.id} disabled={!passed(save, i - 1) && !passed(save, i)} onClick={() => go({ name: 'play', level: l })}>
                 <b>{i + 1}</b><span>{l.title}<small lang="ja">{l.titleJa}</small></span><Stars n={save.stars[l.id] ?? 0} />
               </button>
             ))}
@@ -74,7 +73,6 @@ function LevelMap(c: Common) {
         </section>
       ))}
       <p>Được ít nhất 1 sao thì mở màn kế tiếp.</p>
-      <label className="unlock"><input type="checkbox" checked={save.unlock} onChange={e => c.update({ unlock: e.target.checked })} /> Mở khóa tất cả màn</label>
     </main>
   );
 }

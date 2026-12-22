@@ -7,13 +7,11 @@ export type Save = {
   furi: boolean;
   /** Luôn hiện chữ thay vì phải nghe. */
   text: boolean;
-  /** Mở khóa mọi màn. */
-  unlock: boolean;
   money: number;
 };
 
 const KEY = 'jlg.save.v1';
-const empty: Save = { stars: {}, notes: {}, furi: false, text: false, unlock: false, money: START_MONEY };
+const empty: Save = { stars: {}, notes: {}, furi: false, text: false, money: START_MONEY };
 
 export function load(): Save {
   try {
@@ -35,7 +33,7 @@ const PREFIX = 'JLG1.';
 const saveSchema = z.object({
   stars: z.record(z.number().int().min(0).max(3)),
   notes: z.record(z.array(z.string())),
-  furi: z.boolean(), text: z.boolean(), unlock: z.boolean(),
+  furi: z.boolean(), text: z.boolean(),
   money: z.number().int().min(0).max(1e9),
 });
 

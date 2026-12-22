@@ -145,7 +145,7 @@ dl { margin: 0; } dl div + div { border-top: 1px solid var(--line); margin-top: 
 .map { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
 .map button { display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 10px 16px; border: 0; border-radius: 16px; background: var(--paper); text-align: left; font-weight: 600; } .map button:hover:not(:disabled) { background: #fff; }
 .map button > b { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--gold); font-weight: 800; } .map button > span:nth-child(2) { flex: 1; line-height: 1.35; } .map small { display: block; }
-.map .stars { color: #d99a10; } .unlock { display: flex; align-items: center; gap: 8px; color: #fff; min-height: 44px; } .unlock input { width: 19px; height: 19px; }
+.map .stars { color: #d99a10; }
 @media (max-width: 640px) { .map { grid-template-columns: 1fr; } }
 
 /* Lối tắt tới vật nằm ngoài khung hình */

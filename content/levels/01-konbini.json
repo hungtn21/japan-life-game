@@ -1,0 +1,852 @@
+{
+  "id": "01-konbini",
+  "chapter": 1,
+  "rate": 0.95,
+  "places": {
+    "store": {
+      "theme": "konbini"
+    },
+    "home": {
+      "theme": "supper"
+    }
+  },
+  "billLabel": "Tiền điện",
+  "title": "Một tối ở conbini",
+  "titleJa": "コンビニ",
+  "intro": "20:40, vừa tan làm. Trong túi bạn có tờ hóa đơn tiền điện 4.600 yên sắp đến hạn. Bụng thì đói.",
+  "missions": [
+    {
+      "id": "bill",
+      "text": "Đóng tiền điện",
+      "main": true
+    },
+    {
+      "id": "warm",
+      "text": "Mua một hộp cơm nóng",
+      "main": true
+    },
+    {
+      "id": "drink",
+      "text": "Mua đồ uống không đường",
+      "main": false
+    },
+    {
+      "id": "nobag",
+      "text": "Không lấy túi",
+      "main": false
+    },
+    {
+      "id": "chop",
+      "text": "Có đũa mang về",
+      "main": false
+    },
+    {
+      "id": "stub",
+      "text": "Giữ bằng chứng đã đóng tiền",
+      "main": false
+    }
+  ],
+  "bill": 4600,
+  "spare": 5,
+  "minMoney": 6000,
+  "start": "enter",
+  "items": {
+    "nori": {
+      "spot": "bento",
+      "name": "のり{弁当|べんとう}",
+      "label": "レンジ{加熱|かねつ}　500W 1{分|ぷん}30{秒|びょう}\n{消費期限|しょうひきげん}　{本日|ほんじつ}23{時|じ}",
+      "vi": "Cơm hộp rong biển. Hâm lò vi sóng 500W 1 phút 30 giây. Hạn dùng: 23 giờ hôm nay.",
+      "price": 548,
+      "quality": "good",
+      "why": "Nhiệm vụ là mua một hộp cơm nóng. Nhãn ghi thời gian hâm bằng lò vi sóng (レンジ加熱), nên đây là món ăn nóng.",
+      "completes": [],
+      "notes": [
+        "v-renji"
+      ]
+    },
+    "soba": {
+      "spot": "bento",
+      "name": "ざるそば",
+      "label": "{温|あたた}めずに、つゆをかけて\nお{召|め}し{上|あ}がりください",
+      "vi": "Mì soba lạnh. Không hâm nóng, chan nước chấm rồi dùng.",
+      "price": 498,
+      "quality": "miss",
+      "why": "Nhiệm vụ là mua một hộp cơm nóng. 温めずに = 温めないで. お召し上がりください là kính ngữ của 食べてください. Tức là: hãy ăn mà không hâm.",
+      "completes": [],
+      "notes": [
+        "p-zuni"
+      ]
+    },
+    "chicken": {
+      "spot": "bento",
+      "name": "サラダチキン",
+      "label": "{要冷蔵|ようれいぞう}（10℃{以下|いか}）\nそのままお{召|め}し{上|あ}がりいただけます",
+      "vi": "Ức gà ăn liền. Cần giữ lạnh dưới 10℃. Có thể ăn ngay.",
+      "price": 268,
+      "quality": "miss",
+      "why": "Nhiệm vụ là mua một hộp cơm nóng. 要冷蔵 = cần giữ lạnh. そのまま = để nguyên như vậy mà ăn. Không phải cơm, cũng không phải món nóng.",
+      "completes": [],
+      "notes": [
+        "v-sonomama"
+      ]
+    },
+    "latte": {
+      "spot": "drink",
+      "name": "カフェラテ",
+      "label": "{甘|あま}さひかえめ",
+      "vi": "Cà phê sữa, vị ngọt dịu.",
+      "price": 198,
+      "quality": "miss",
+      "why": "Nhiệm vụ phụ là mua đồ uống không đường. 甘さひかえめ = bớt ngọt, tức là vẫn có đường.",
+      "completes": [],
+      "notes": [
+        "v-mutou"
+      ]
+    },
+    "tea": {
+      "spot": "drink",
+      "name": "{紅茶|こうちゃ}",
+      "label": "{微糖|びとう}　すっきりした{後味|あとあじ}",
+      "vi": "Hồng trà ít đường, hậu vị thanh.",
+      "price": 160,
+      "quality": "miss",
+      "why": "Nhiệm vụ phụ là mua đồ uống không đường. 微糖 = ít đường, không phải không đường. Chữ 微 là \"một chút\".",
+      "completes": [],
+      "notes": [
+        "v-mutou"
+      ]
+    },
+    "mugi": {
+      "spot": "drink",
+      "name": "むぎ{茶|ちゃ}",
+      "label": "{無糖|むとう}・カフェインゼロ",
+      "vi": "Trà lúa mạch, không đường, không caffeine.",
+      "price": 140,
+      "quality": "good",
+      "why": "Nhiệm vụ phụ là mua đồ uống không đường. 無糖 = không đường. Chữ 無 là \"không có\".",
+      "completes": [
+        "drink"
+      ],
+      "notes": [
+        "v-mutou"
+      ]
+    }
+  },
+  "signs": {
+    "magazine": {
+      "title": "Kệ tạp chí",
+      "ja": "{立|た}ち{読|よ}みはご{遠慮|えんりょ}ください",
+      "narr": "Một tấm biển nhỏ treo trước kệ tạp chí. Giọng rất nhẹ, ý thì không nhẹ.",
+      "notes": [
+        "p-enryo"
+      ]
+    },
+    "toilet": {
+      "title": "Cửa nhà vệ sinh",
+      "ja": "トイレをご{利用|りよう}の{際|さい}は、{店員|てんいん}にお{声|こえ}がけください",
+      "narr": "Tờ giấy dán ngay trên cửa. Có vẻ không phải cứ thế mà vào.",
+      "notes": [
+        "p-koegake"
+      ]
+    }
+  },
+  "scenes": {
+    "enter": {
+      "bg": "store",
+      "at": "door",
+      "speaker": "店員",
+      "ja": "いらっしゃいませー。",
+      "vi": "Kính chào quý khách.",
+      "explore": {
+        "goal": "Lấy một hộp cơm nóng và một đồ uống không đường, rồi ra chỗ xếp hàng ở bên phải.",
+        "shop": true,
+        "exits": [
+          {
+            "spot": "queue",
+            "next": "queue",
+            "needBasket": "Bạn chưa cầm món nào. Bụng vẫn đang réo."
+          }
+        ],
+        "blocked": {
+          "door": "Về bây giờ thì vừa đói vừa bị cắt điện."
+        }
+      }
+    },
+    "queue": {
+      "bg": "store",
+      "at": "queue",
+      "narr": "Bạn đứng ở vạch chờ, phía sau có thêm một người. Hai quầy, hai nhân viên.",
+      "speaker": "店員",
+      "ja": "お{次|つぎ}でお{待|ま}ちのお{客様|きゃくさま}、こちらのレジへどうぞー。",
+      "vi": "Mời quý khách đang đợi tiếp theo sang quầy bên này ạ.",
+      "challenge": {
+        "type": "choice",
+        "prompt": "Nghe rồi đi tới đúng chỗ.",
+        "hints": [
+          "お次で = lượt tiếp theo",
+          "Nhân viên mời người đang đợi tiếp theo sang quầy của mình.",
+          "Bạn đang đứng đầu hàng. Hãy tới quầy vừa lên tiếng, quầy không có khách."
+        ],
+        "options": [
+          {
+            "act": "Bước tới quầy vừa gọi",
+            "spot": "regB",
+            "next": "bill",
+            "quality": "good",
+            "why": "お次でお待ちのお客様 là người đứng đầu hàng, tức là bạn.",
+            "notes": [
+              "p-otsugi"
+            ]
+          },
+          {
+            "act": "Tới quầy đang có khách",
+            "spot": "regA",
+            "next": "called",
+            "quality": "miss",
+            "why": "Quầy này đang tính tiền cho người khác. Người gọi お次でお待ちのお客様 là nhân viên quầy bên kia.",
+            "notes": [
+              "p-otsugi",
+              "p-yobarete"
+            ]
+          },
+          {
+            "act": "Đứng yên, chắc họ gọi người khác",
+            "next": "called",
+            "quality": "miss",
+            "why": "お次でお待ちのお客様 là người đứng đầu hàng, tức là bạn.",
+            "notes": [
+              "p-otsugi",
+              "p-yobarete"
+            ]
+          }
+        ]
+      }
+    },
+    "called": {
+      "bg": "store",
+      "at": "queue",
+      "speaker": "後ろの人",
+      "ja": "あの、{呼|よ}ばれてますよ。",
+      "vi": "Này, người ta đang gọi bạn đấy.",
+      "narr": "Người phía sau khẽ nhắc. Bạn vội cúi đầu rồi bước sang quầy bên kia.",
+      "next": "bill"
+    },
+    "bill": {
+      "bg": "store",
+      "at": "counter",
+      "narr": "Bạn đặt đồ lên quầy, lấy thêm tờ hóa đơn tiền điện ra.",
+      "challenge": {
+        "type": "cloze",
+        "prompt": "Bạn nói gì với nhân viên?",
+        "template": "すみません、この{電気代|でんきだい}の＿＿もお{願|ねが}いしたいんですが。",
+        "hints": [
+          "Cả ba từ đều có 払 hoặc 取. Để ý phần còn lại.",
+          "Bạn muốn trả tiền, không phải nhận tiền.",
+          "払い戻し là được hoàn tiền. 受け取り là nhận."
+        ],
+        "options": [
+          {
+            "ja": "{支払|しはら}い",
+            "next": "touch",
+            "quality": "good",
+            "completes": [
+              "bill"
+            ],
+            "why": "支払い = việc trả tiền. 〜たいんですが là cách mở lời nhờ vả mềm mại.",
+            "notes": [
+              "p-tainndesuga",
+              "l-cash"
+            ]
+          },
+          {
+            "ja": "{払|はら}い{戻|もど}し",
+            "next": "refund",
+            "quality": "miss",
+            "completes": [
+              "bill"
+            ],
+            "why": "払い戻し = hoàn tiền (vé tàu, vé sự kiện...). Nhân viên tưởng bạn đòi lại tiền.",
+            "notes": [
+              "v-haraimodoshi",
+              "p-tainndesuga",
+              "l-cash"
+            ]
+          },
+          {
+            "ja": "{受|う}け{取|と}り",
+            "next": "refund",
+            "quality": "miss",
+            "completes": [
+              "bill"
+            ],
+            "why": "受け取り = nhận. Từ này dùng khi đến lấy hàng gửi tại conbini.",
+            "notes": [
+              "v-haraimodoshi",
+              "p-tainndesuga",
+              "l-cash"
+            ]
+          }
+        ]
+      }
+    },
+    "refund": {
+      "bg": "store",
+      "at": "counter",
+      "speaker": "店員",
+      "ja": "えっと…こちら、お{支払|しはら}いでよろしいでしょうか？",
+      "vi": "Ờm... cái này là quý khách muốn thanh toán, đúng không ạ?",
+      "narr": "Nhân viên nhìn tờ hóa đơn, rồi nhìn bạn. May là có mã vạch. Bạn gật đầu lia lịa.",
+      "next": "touch"
+    },
+    "touch": {
+      "bg": "store",
+      "at": "counter",
+      "speaker": "店員",
+      "ja": "かしこまりました。{内容|ないよう}をご{確認|かくにん}のうえ、{画面|がめん}のボタンを{押|お}していただけますか？",
+      "vi": "Vâng ạ. Quý khách kiểm tra nội dung rồi bấm nút trên màn hình giúp ạ.",
+      "challenge": {
+        "type": "choice",
+        "prompt": "Làm theo lời nhân viên.",
+        "hints": [
+          "画面 = màn hình, 押す = bấm",
+          "〜のうえ = sau khi làm xong việc đó thì...",
+          "Xem số tiền trên màn hình, đúng thì bấm nút."
+        ],
+        "options": [
+          {
+            "act": "Xem số tiền rồi bấm 「確認」 trên màn hình",
+            "next": "warm-if",
+            "quality": "good",
+            "why": "ご確認のうえ = sau khi kiểm tra. 押していただけますか là lời nhờ rất lịch sự, không phải hỏi bạn có bấm được không.",
+            "notes": [
+              "p-noue"
+            ],
+            "spot": "screen"
+          },
+          {
+            "act": "Đáp 「はい」 rồi đứng chờ",
+            "next": "touch2",
+            "quality": "miss",
+            "why": "〜ていただけますか nghe như câu hỏi, nhưng thật ra là lời nhờ. Trả lời xong thì phải làm.",
+            "notes": [
+              "p-noue"
+            ]
+          },
+          {
+            "act": "Đưa thẻ vào máy đọc thẻ",
+            "next": "touch2",
+            "quality": "miss",
+            "why": "Nhân viên nhắc tới 画面 (màn hình) và 押す (bấm), không nhắc gì tới thẻ.",
+            "notes": [
+              "p-noue"
+            ],
+            "spot": "reader"
+          }
+        ]
+      }
+    },
+    "touch2": {
+      "bg": "store",
+      "at": "counter",
+      "speaker": "店員",
+      "ja": "あ、こちらの{画面|がめん}をタッチしていただいて…。",
+      "vi": "À, quý khách chạm vào màn hình này giúp...",
+      "narr": "Nhân viên chỉ tay vào màn hình. À, ra vậy. Bạn bấm 「確認」.",
+      "next": "warm-if"
+    },
+    "warm-if": {
+      "bg": "store",
+      "at": "counter",
+      "branch": {
+        "item": "nori",
+        "then": "warm",
+        "else": "bag"
+      }
+    },
+    "warm": {
+      "bg": "store",
+      "at": "counter",
+      "speaker": "店員",
+      "ja": "お{弁当|べんとう}、{温|あたた}めますか？",
+      "vi": "Cơm hộp có hâm nóng không ạ?",
+      "challenge": {
+        "type": "choice",
+        "prompt": "Bạn đáp thế nào?",
+        "hints": [
+          "Có câu nghe như đồng ý mà thật ra là từ chối.",
+          "Nhân viên hỏi có hâm cơm không. いい và 結構 ở đây nghĩa là đủ rồi.",
+          "Muốn nhận lời đề nghị thì nói お願いします."
+        ],
+        "options": [
+          {
+            "ja": "お{願|ねが}いします。",
+            "next": "bag",
+            "quality": "good",
+            "completes": [
+              "warm"
+            ],
+            "why": "Câu nhận lời an toàn nhất khi được đề nghị làm gì cho mình.",
+            "notes": [
+              "p-onegai"
+            ]
+          },
+          {
+            "ja": "いいです。",
+            "next": "cold",
+            "quality": "miss",
+            "why": "Khi được mời, いいです thường được hiểu là \"thôi, khỏi\". Muốn đồng ý thì nói お願いします.",
+            "notes": [
+              "p-iidesu"
+            ]
+          },
+          {
+            "ja": "{結構|けっこう}です。",
+            "next": "cold",
+            "quality": "miss",
+            "why": "結構です ở đây là lời từ chối, trang trọng hơn 大丈夫です.",
+            "notes": [
+              "p-iidesu"
+            ]
+          }
+        ]
+      }
+    },
+    "cold": {
+      "bg": "store",
+      "at": "counter",
+      "speaker": "店員",
+      "ja": "はい、ではこのままで。",
+      "vi": "Vâng, vậy để nguyên thế này ạ.",
+      "narr": "Nhân viên để hộp cơm nguội ngắt sang một bên. Khoan, đâu phải ý bạn!",
+      "challenge": {
+        "type": "cloze",
+        "prompt": "Còn kịp. Bạn đổi ý thế nào?",
+        "template": "あ、すみません。＿＿{温|あたた}めてもらえますか？",
+        "hints": [
+          "Cần một từ báo hiệu \"nghĩ lại thì...\"",
+          "Câu này là: À xin lỗi, ___ hâm giúp tôi được không?",
+          "やっと = mãi mới, さっぱり = chẳng... chút nào."
+        ],
+        "options": [
+          {
+            "ja": "やっぱり",
+            "next": "bag",
+            "quality": "good",
+            "completes": [
+              "warm"
+            ],
+            "why": "やっぱり = nghĩ lại thì. Từ gần như bắt buộc khi đổi ý.",
+            "notes": [
+              "p-yappari"
+            ]
+          },
+          {
+            "ja": "やっと",
+            "next": "bag",
+            "quality": "miss",
+            "why": "やっと = cuối cùng cũng (sau bao vất vả). Nhân viên không hiểu, chỉ cười rồi làm tiếp.",
+            "notes": [
+              "p-yappari"
+            ]
+          },
+          {
+            "ja": "さっぱり",
+            "next": "bag",
+            "quality": "miss",
+            "why": "さっぱり = thanh mát, hoặc chẳng... chút nào. Nhân viên không hiểu, chỉ cười rồi làm tiếp.",
+            "notes": [
+              "p-yappari"
+            ]
+          }
+        ]
+      }
+    },
+    "bag": {
+      "bg": "store",
+      "at": "counter",
+      "speaker": "店員",
+      "ja": "{袋|ふくろ}はご{利用|りよう}になりますか？",
+      "vi": "Quý khách có dùng túi không ạ?",
+      "narr": "Trong ba lô của bạn có sẵn túi vải.",
+      "challenge": {
+        "type": "choice",
+        "prompt": "Bạn đáp thế nào?",
+        "hints": [
+          "袋 = túi",
+          "Nhân viên hỏi có lấy túi không. Bạn không cần.",
+          "Có hai câu đều ổn."
+        ],
+        "options": [
+          {
+            "ja": "いえ、そのままで{大丈夫|だいじょうぶ}です。",
+            "next": "chop",
+            "quality": "good",
+            "completes": [
+              "nobag"
+            ],
+            "why": "そのままで = cứ để nguyên. Thêm 大丈夫です là lời từ chối nhẹ nhàng, rất hay dùng.",
+            "notes": [
+              "v-sonomama",
+              "l-bag"
+            ]
+          },
+          {
+            "ja": "あ、{持|も}ってます。",
+            "next": "chop",
+            "quality": "good",
+            "completes": [
+              "nobag"
+            ],
+            "why": "Ngắn, tự nhiên: \"tôi có sẵn rồi\". Nhân viên hiểu ngay là không cần túi.",
+            "notes": [
+              "l-bag"
+            ]
+          },
+          {
+            "ja": "はい、お{願|ねが}いします。",
+            "next": "bagfee",
+            "cost": 5,
+            "quality": "miss",
+            "why": "Câu đúng tiếng Nhật, nhưng nhiệm vụ của bạn là không lấy túi.",
+            "notes": [
+              "l-bag"
+            ]
+          }
+        ]
+      }
+    },
+    "bagfee": {
+      "bg": "store",
+      "at": "counter",
+      "speaker": "店員",
+      "ja": "{袋|ふくろ}{代|だい}が5{円|えん}かかりますが、よろしいですか？",
+      "vi": "Túi tính thêm 5 yên, được không ạ?",
+      "narr": "Lỡ rồi. Bạn gật đầu, trả thêm 5 yên.",
+      "next": "chop"
+    },
+    "chop": {
+      "bg": "store",
+      "at": "counter",
+      "narr": "Nhân viên quét xong hết. Bạn chưa thấy đũa đâu, mà ở nhà cũng hết đũa rồi.",
+      "challenge": {
+        "type": "choice",
+        "prompt": "Bạn làm gì?",
+        "hints": [
+          "Đũa có cách đếm riêng.",
+          "Bạn muốn xin một đôi. 本 dùng để đếm từng chiếc.",
+          "Một đôi đũa = 一膳 (いちぜん)."
+        ],
+        "options": [
+          {
+            "ja": "お{箸|はし}、{一膳|いちぜん}もらえますか？",
+            "next": "pay",
+            "quality": "good",
+            "completes": [
+              "chop"
+            ],
+            "why": "Đũa ăn đếm theo đôi bằng 膳. もらえますか là cách xin gọn mà vẫn lịch sự.",
+            "notes": [
+              "v-zen"
+            ]
+          },
+          {
+            "ja": "お{箸|はし}を{一本|いっぽん}ください。",
+            "next": "ippon",
+            "quality": "odd",
+            "completes": [
+              "chop"
+            ],
+            "why": "Nhân viên vẫn hiểu, nhưng 一本 nghe như chỉ xin một chiếc đũa.",
+            "notes": [
+              "v-zen"
+            ]
+          },
+          {
+            "act": "Im lặng, chắc họ sẽ đưa",
+            "next": "pay",
+            "quality": "miss",
+            "why": "Nhiều nơi không tự đưa đũa. Cần thì phải hỏi.",
+            "notes": [
+              "v-zen"
+            ]
+          }
+        ]
+      }
+    },
+    "ippon": {
+      "bg": "store",
+      "at": "counter",
+      "speaker": "店員",
+      "ja": "{一本|いっぽん}…あ、{一膳|いちぜん}ですね。",
+      "vi": "Một chiếc... à, một đôi ạ.",
+      "narr": "Nhân viên mỉm cười, đưa bạn một đôi.",
+      "next": "pay"
+    },
+    "pay": {
+      "bg": "store",
+      "at": "counter",
+      "speaker": "店員",
+      "ja": "お{会計|かいけい}、{電気代|でんきだい}が4,600{円|えん}、お{買|か}い{物|もの}が[[goods]]{円|えん}でございます。お{支払|しはら}い{方法|ほうほう}はいかがなさいますか？",
+      "vi": "Tiền điện 4.600 yên, đồ mua [[goods]] yên ạ. Quý khách thanh toán bằng cách nào ạ?",
+      "narr": "Bạn mang theo cả Suica lẫn tiền mặt.",
+      "challenge": {
+        "type": "choice",
+        "prompt": "Bạn đáp thế nào?",
+        "hints": [
+          "Hai khoản này không chắc trả được bằng cùng một cách.",
+          "Nhân viên hỏi cách thanh toán. Hóa đơn điện nước ở conbini có hạn chế riêng.",
+          "Tiền điện ở cửa hàng này chỉ nhận tiền mặt."
+        ],
+        "options": [
+          {
+            "ja": "{電気代|でんきだい}は{現金|げんきん}で、{残|のこ}りはSuicaでお{願|ねが}いします。",
+            "next": "stub",
+            "quality": "good",
+            "why": "Tách rõ từng khoản bằng 〜は〜で. 残り = phần còn lại.",
+            "notes": [
+              "l-cash",
+              "p-de"
+            ]
+          },
+          {
+            "ja": "{全部|ぜんぶ}{現金|げんきん}で。",
+            "next": "stub",
+            "quality": "good",
+            "why": "Đơn giản và chắc chắn được. Nói tắt 〜で là bình thường khi thanh toán.",
+            "notes": [
+              "l-cash",
+              "p-de"
+            ]
+          },
+          {
+            "ja": "Suicaで、まとめてお{願|ねが}いします。",
+            "next": "cashonly",
+            "quality": "odd",
+            "why": "Tiếng Nhật thì chuẩn, nhưng hóa đơn điện nước ở conbini nhìn chung chỉ trả được bằng tiền mặt.",
+            "notes": [
+              "l-cash",
+              "p-de"
+            ]
+          }
+        ],
+        "pays": true
+      }
+    },
+    "cashonly": {
+      "bg": "store",
+      "at": "counter",
+      "speaker": "店員",
+      "ja": "{申|もう}し{訳|わけ}ございません。{公共料金|こうきょうりょうきん}は{現金|げんきん}のみとなっておりまして…。",
+      "vi": "Thành thật xin lỗi, tiền điện nước bên em chỉ nhận tiền mặt ạ...",
+      "narr": "Câu nói bỏ lửng, nhưng ý thì rõ: không được. Bạn rút tiền mặt ra.",
+      "notes": [
+        "p-teorimashite"
+      ],
+      "next": "stub"
+    },
+    "stub": {
+      "bg": "store",
+      "at": "counter",
+      "speaker": "店員",
+      "ja": "こちらが{控|ひか}えになります。ありがとうございましたー。",
+      "vi": "Đây là phần biên nhận của quý khách ạ. Xin cảm ơn quý khách.",
+      "narr": "Nhân viên đưa lại một mảnh nhỏ của tờ hóa đơn, có đóng dấu.",
+      "challenge": {
+        "type": "choice",
+        "prompt": "Bạn làm gì với mảnh giấy?",
+        "hints": [
+          "控え không giống レシート bình thường.",
+          "控え = bản giữ lại cho mình.",
+          "Nếu công ty điện hỏi, đây là thứ chứng minh bạn đã trả."
+        ],
+        "options": [
+          {
+            "act": "Cất vào ví",
+            "next": "leave",
+            "quality": "good",
+            "completes": [
+              "stub"
+            ],
+            "why": "控え là bằng chứng bạn đã đóng tiền. Nên giữ lại.",
+            "notes": [
+              "v-hikae"
+            ]
+          },
+          {
+            "act": "Bỏ vào hộp hóa đơn thừa trên quầy",
+            "next": "leave",
+            "quality": "miss",
+            "why": "控え không phải biên lai mua hàng thường. Mất nó thì khó chứng minh đã trả nếu có nhầm lẫn.",
+            "notes": [
+              "v-hikae"
+            ],
+            "spot": "bin"
+          }
+        ]
+      }
+    },
+    "leave": {
+      "bg": "store",
+      "at": "counter",
+      "explore": {
+        "goal": "Xong rồi. Đi về bên trái, ra cửa để về nhà.",
+        "shop": false,
+        "exits": [
+          {
+            "spot": "door",
+            "next": "home"
+          }
+        ],
+        "blocked": {
+          "bento": "Mua xong rồi, để lần sau.",
+          "drink": "Mua xong rồi, để lần sau."
+        }
+      }
+    },
+    "home": {
+      "bg": "home",
+      "at": "home",
+      "branch": {
+        "mission": "warm",
+        "then": "home-hot",
+        "else": "home-no"
+      }
+    },
+    "home-no": {
+      "bg": "home",
+      "at": "home",
+      "branch": {
+        "item": "nori",
+        "then": "home-cold",
+        "else": "home-other"
+      }
+    },
+    "home-hot": {
+      "bg": "home",
+      "at": "home",
+      "prop": "hot",
+      "narr": "Về tới nhà, hộp cơm vẫn còn ấm. いただきます。",
+      "end": true
+    },
+    "home-cold": {
+      "bg": "home",
+      "at": "home",
+      "prop": "cold",
+      "narr": "Hộp cơm lạnh tanh, và nhà bạn chưa mua lò vi sóng. Thôi thì... いただきます。",
+      "end": true
+    },
+    "home-other": {
+      "bg": "home",
+      "at": "home",
+      "prop": "other",
+      "narr": "Trời đang 4 độ, và trong túi không có gì nóng để ăn cả. Lần sau phải đọc nhãn kỹ hơn. いただきます。",
+      "end": true
+    }
+  },
+  "notes": {
+    "p-onegai": {
+      "kind": "phrase",
+      "title": "お{願|ねが}いします",
+      "body": "Nhận lời khi nhân viên đề nghị làm gì đó. Dùng được gần như mọi lúc."
+    },
+    "p-iidesu": {
+      "kind": "phrase",
+      "title": "いいです／{結構|けっこう}です",
+      "body": "Khi được mời hay đề nghị, thường nghĩa là \"thôi, không cần\". Đồng ý thì đừng dùng."
+    },
+    "p-yappari": {
+      "kind": "phrase",
+      "title": "やっぱり〜てもらえますか",
+      "body": "\"Nghĩ lại thì, ... giúp tôi được không?\" Cách đổi ý lịch sự sau khi lỡ trả lời."
+    },
+    "p-tainndesuga": {
+      "kind": "phrase",
+      "title": "〜たいんですが",
+      "body": "\"Tôi muốn ... ạ\". Bỏ lửng ở が để người nghe tự tiếp lời, mềm hơn 〜たいです."
+    },
+    "p-noue": {
+      "kind": "phrase",
+      "title": "ご{確認|かくにん}のうえ、〜ていただけますか",
+      "body": "〜のうえ = sau khi làm việc đó. 〜ていただけますか là lời nhờ, nghe xong thì làm."
+    },
+    "p-otsugi": {
+      "kind": "phrase",
+      "title": "お{次|つぎ}でお{待|ま}ちのお{客様|きゃくさま}",
+      "body": "Người tiếp theo trong hàng. Đứng đầu hàng mà nghe câu này thì đó là bạn."
+    },
+    "p-yobarete": {
+      "kind": "phrase",
+      "title": "{呼|よ}ばれてますよ",
+      "body": "Thể bị động của 呼ぶ, nói tắt từ 呼ばれています. \"Đang được gọi kìa\"."
+    },
+    "p-zuni": {
+      "kind": "phrase",
+      "title": "{温|あたた}めずに",
+      "body": "〜ずに = 〜ないで: mà không làm. Hay gặp trên nhãn và biển báo. Lưu ý: する → せずに."
+    },
+    "p-de": {
+      "kind": "phrase",
+      "title": "{現金|げんきん}で／Suicaで",
+      "body": "Danh từ + で là đủ khi nói cách trả tiền. Muốn tách ra: Aは現金で、BはSuicaで."
+    },
+    "p-teorimashite": {
+      "kind": "phrase",
+      "title": "〜となっておりまして…",
+      "body": "Cách từ chối lịch sự: nêu quy định rồi bỏ lửng. Nghe tới đây là hiểu \"không được\"."
+    },
+    "v-renji": {
+      "kind": "vocab",
+      "title": "レンジ{加熱|かねつ}",
+      "body": "Hâm bằng lò vi sóng. Lò vi sóng = 電子レンジ, nói tắt là レンジ. Động từ đời thường: チンする."
+    },
+    "v-sonomama": {
+      "kind": "vocab",
+      "title": "そのまま",
+      "body": "Để nguyên như vậy. そのままで大丈夫です = cứ để thế là được."
+    },
+    "v-haraimodoshi": {
+      "kind": "vocab",
+      "title": "{支払|しはら}い／{払|はら}い{戻|もど}し／{受|う}け{取|と}り",
+      "body": "Trả tiền / hoàn tiền / nhận."
+    },
+    "v-zen": {
+      "kind": "vocab",
+      "title": "{一膳|いちぜん}",
+      "body": "Cách đếm đôi đũa. 二膳 (にぜん), 三膳 (さんぜん). 膳 cũng dùng để đếm bát cơm."
+    },
+    "v-hikae": {
+      "kind": "vocab",
+      "title": "{控|ひか}え",
+      "body": "Bản giữ lại cho mình, làm bằng chứng khi cần. Khác レシート là biên lai mua hàng."
+    },
+    "l-cash": {
+      "kind": "life",
+      "title": "Đóng tiền điện nước ở conbini",
+      "body": "Nhìn chung chỉ nhận tiền mặt, không dùng được thẻ tín dụng hay Suica. Một số nơi có ngoại lệ (ví dụ FamiPay ở FamilyMart), nên xem kỹ tờ hóa đơn.",
+      "source": "https://www.pref.okinawa.jp/kensei/yosan/1015184/1036703.html",
+      "checkedAt": "2026-12-22"
+    },
+    "l-bag": {
+      "kind": "life",
+      "title": "Túi nilon tính tiền",
+      "body": "Từ 1/7/2020, các cửa hàng bán lẻ ở Nhật phải tính tiền túi nilon. Mang theo エコバッグ là tiện nhất.",
+      "source": "https://www.meti.go.jp/policy/recycle/plasticbag/plasticbag_top.html",
+      "checkedAt": "2026-12-22"
+    },
+    "p-enryo": {
+      "kind": "phrase",
+      "title": "〜はご{遠慮|えんりょ}ください",
+      "body": "\"Xin vui lòng không ...\". Lịch sự nhưng là lời cấm. 立ち読み = đứng đọc mà không mua."
+    },
+    "p-koegake": {
+      "kind": "phrase",
+      "title": "〜の{際|さい}は、お{声|こえ}がけください",
+      "body": "\"Khi ..., xin hãy báo cho chúng tôi\". Muốn dùng nhà vệ sinh thì hỏi: トイレをお借りしてもいいですか."
+    },
+    "v-mutou": {
+      "kind": "vocab",
+      "title": "{無糖|むとう}／{微糖|びとう}／{甘|あま}さひかえめ",
+      "body": "Không đường / ít đường / bớt ngọt. Chỉ 無糖 mới là hoàn toàn không đường."
+    }
+  }
+}

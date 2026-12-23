@@ -4,7 +4,8 @@ import type { Common } from './App';
 import { SCENES } from './map-scenery';
 import './map.css';
 
-export const CHAPTERS = ['Những ngày đầu', 'Ổn định cuộc sống', 'Sinh hoạt hằng ngày', 'Thử thách người lớn'];
+export const CHAPTERS = ['Những ngày đầu', 'Ổn định cuộc sống', 'Sinh hoạt hằng ngày', 'Thử thách người lớn',
+  'Đi làm ở Nhật', 'Tiền bạc và giấy tờ', 'Sức khỏe và gia đình', 'Rắc rối đời thường', 'Bản lĩnh công sở', 'Sống lâu dài'];
 const STEP = 176, HEAD = 168, FOOT = 30, TOP = 190;
 const WAVE = [50, 74, 66, 34, 24];
 

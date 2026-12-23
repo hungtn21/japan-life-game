@@ -20,7 +20,7 @@ Lưu ý: máy đang có Node 20.18.3. Vite 7 trở lên cần Node 20.19+, nên 
 japan-life-game/
 ├─ docs/
 ├─ content/
-│  ├─ levels/          # nội dung 20 màn, _dsl.ts là các hàm viết tắt
+│  ├─ levels/          # nội dung 50 màn, _dsl.ts là các hàm viết tắt
 │  ├─ furigana.ts      # từ điển furigana dùng chung
 │  └─ index.ts         # nạp mọi màn theo thứ tự tên file
 └─ src/
@@ -56,7 +56,7 @@ Chạy: `npm run dev` · Kiểm tra: `npm test` · Đóng gói: `npm run build`
 - [x] Trình chạy cảnh + dạng C1, C2
 - [x] Màn 1 Conbini chơi được từ đầu đến cuối
 - [x] Làm sớm từ GĐ 1: furigana, gợi ý, giọng đọc, chấm sao, tổng kết, sổ tay, tự lưu
-- [ ] Người giỏi tiếng Nhật đọc lại câu thoại cả 20 màn
+- [ ] Người giỏi tiếng Nhật đọc lại câu thoại cả 50 màn
 - [ ] Cho 2–3 người chơi thử
 
 **Xong khi:** 2–3 người chơi thử hết màn 1, và kể lại được vì sao 「いいです」 làm cơm nguội.
@@ -81,10 +81,11 @@ Chạy: `npm run dev` · Kiểm tra: `npm test` · Đóng gói: `npm run build`
 ### GĐ 3: Hoàn thiện
 - [ ] Các mục P1 còn lại (C7, tra từ, chế độ khó, biến thể, PWA, xuất/nhập file lưu)
 - [x] Nội dung màn 11–20, giới hạn giờ ở chương 4
+- [x] Nội dung màn 21–50 (chương 5–10), màn 50 là màn trùm
 - [ ] Hình ảnh và âm thanh thống nhất phong cách
 
 ### GĐ 4: Mở rộng (P2)
-- [ ] Chọn theo phản hồi người chơi: màn trùm, micro, NPC AI, xuất Anki...
+- [ ] Chọn theo phản hồi người chơi: micro, NPC AI, xuất Anki...
 
 ## 5. Quy trình làm một màn mới
 

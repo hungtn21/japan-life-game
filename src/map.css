@@ -18,6 +18,12 @@
 .zone-1 { background: linear-gradient(#a9e2fb, #e6f8ff 45%); }
 .zone-2 { background: linear-gradient(#7cc4f5, #d5f1ff 50%); }
 .zone-3 { background: linear-gradient(#ff9d7e, #ffe0a3 50%); }
+.zone-5 { background: linear-gradient(#ffb48f, #ffe9c9 55%); }
+.zone-6 { background: linear-gradient(#8fd6ea, #fff3d0 50%); }
+.zone-7 { background: linear-gradient(#a8dcf7, #ffeef3 50%); }
+.zone-8 { background: linear-gradient(#4a5f85, #a9bfd6 55%); }
+.zone-9 { background: linear-gradient(#43307a, #ff9f7f 65%); }
+.zone-10 { background: linear-gradient(#7ab4ee, #ffe0d0 50%); }
 .zone-4 { background: linear-gradient(#1f1b52, #6c55b5 60%); }
 
 .trail { position: absolute; inset: 0; width: min(520px, 100%); margin: 0 auto; }
@@ -30,6 +36,7 @@
 
 .ribbon { position: absolute; left: 50%; transform: translateX(-50%); z-index: 1; margin: 0; padding: 6px 30px 9px; border-radius: 16px; color: #fff; font-size: 20px; line-height: 1.25; text-align: center; white-space: nowrap; border: 3px solid #fff; box-shadow: 0 5px 0 #2a254038, inset 0 -5px 0 #0000001f; }
 .ribbon small { display: block; color: #fff; font-size: 13px; font-weight: 600; }
+.ribbon-5 { background: #b5482a; } .ribbon-6 { background: #7a5b0c; } .ribbon-7 { background: #b8406a; } .ribbon-8 { background: #2f4f7d; } .ribbon-9 { background: #7a2f86; } .ribbon-10 { background: #a8324a; }
 .ribbon-1 { background: #c93a72; } .ribbon-2 { background: #1f6fc4; } .ribbon-3 { background: #b84a16; } .ribbon-4 { background: #6a45c4; }
 
 .node { position: absolute; z-index: 2; display: grid; justify-items: center; width: 152px; padding: 0; border: 0; background: none; transform: translate(-50%, 50%); }

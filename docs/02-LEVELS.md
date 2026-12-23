@@ -15,6 +15,14 @@ Người chơi khoảng **N3**, nên không dạy câu cơ bản mà tập trung
 | 2 | thường | 2–3 | không | biểu mẫu, giấy tờ, điều khoản |
 | 3 | nhanh hơn 10–15% | 1–2 | không | nói vòng, từ tượng thanh, 〜かねます |
 | 4 | nhanh hơn 15–25% | 0–1 | 25 giây xuống 12 giây | kính ngữ công sở, áp lực, khẩn cấp |
+| 5 | nhanh hơn 25% | 0 | 24 giây xuống 21 giây | quy định công ty, nói vòng trong công việc |
+| 6 | nhanh hơn 28% | 0 | 20 giây xuống 18 giây | thuế, bảo hiểm, hợp đồng, con số và thời hạn |
+| 7 | nhanh hơn 30% | 0 | 18 giây xuống 16 giây | lời dặn y tế, thủ tục cho con |
+| 8 | nhanh hơn 33% | 0 | 15 giây xuống 14 giây | lừa đảo, tai nạn, thiên tai |
+| 9 | nhanh hơn 36% | 0 | 13 giây xuống 12 giây | thương lượng, khiếu nại, kính ngữ dài |
+| 10 | nhanh hơn 40% | 0 | 12 giây xuống 10 giây | nghi lễ, hợp đồng lớn, ghép mọi thứ đã học |
+
+Từ chương 5, câu thoại dài hơn hẳn (khoảng gấp đôi) và mỗi màn có 9–16 thử thách, nên đồng hồ được nới lại rồi mới siết dần.
 
 ✅ = đã làm. Bảng dưới là ý tưởng ban đầu, nội dung thật nằm trong `content/levels/`.
 Mục có ⚠️ **hay thay đổi hoặc khác nhau theo nơi**, phải tra nguồn chính thức trước khi đưa vào game.
@@ -59,7 +67,65 @@ Mục có ⚠️ **hay thay đổi hoặc khác nhau theo nơi**, phải tra ngu
 | 19 ✅ | Phỏng vấn làm thêm | Tự giới thiệu, nói ca làm | 志望動機 / 週に〜日 | Du học sinh cần 資格外活動許可, giới hạn giờ làm ⚠️ |
 | 20 ✅ | Khẩn cấp | Động đất, gọi cứu thương | 119番 / 救急です / 避難所 | 110: cảnh sát, 119: cứu hỏa/cứu thương |
 
-**Màn trùm (P2):** một ngày trọn vẹn ghép 4–5 tình huống đã học, không furigana, không gợi ý.
+## Chương 5: Đi làm ở Nhật (N2)
+
+| # | Màn | Chủ đề | Bẫy chính |
+|---|---|---|---|
+| 21 ✅ | Ngày đầu đi làm | 入社初日 | 就業規則, 試用期間, 固定残業 không có nghĩa làm bao nhiêu cũng chừng đó tiền |
+| 22 ✅ | Giao nhầm hàng | 誤配送と報連相 | Báo tin xấu trước, không hứa 必ず khi chưa kiểm tra kho |
+| 23 ✅ | Cuộc họp không ai nói "không" | 会議と議事録 | 前向きに検討 không phải 決定; ghi biên bản cho đúng |
+| 24 ✅ | Tiệc chào mừng | 歓迎会 | 無礼講 vẫn có giới hạn; không ngồi sau xe của người đã uống |
+| 25 ✅ | Quyền được nghỉ | 有給と残業 | Quyền 有給 và 時季変更権; không bấm thẻ rồi làm tiếp |
+
+## Chương 6: Tiền bạc và giấy tờ (N2)
+
+| # | Màn | Chủ đề | Bẫy chính |
+|---|---|---|---|
+| 26 ✅ | Khoảng trống giữa hai công ty | 退職後の保険と年金 | Đóng bù từ ngày mất tư cách; miễn đóng khác không đóng |
+| 27 ✅ | Mùa khai thuế | 確定申告と住民税 | Khai thuế thì ワンストップ特例 mất hiệu lực; người phụ thuộc ở nước ngoài |
+| 28 ✅ | Gia hạn visa | 在留期間の更新 | Giấy thuế lấy ở nơi ở ngày 1/1; 特例期間; lệ phí mới |
+| 29 ✅ | Đổi bằng lái | 外免切替 | Dừng hẳn ở 止まれ, thứ tự khi rẽ trái, hạn của bằng |
+| 30 ✅ | Trả phòng, đòi cọc | 退去と敷金の精算 | Không ký 同意します khi chưa đồng ý; 経年劣化 và 原状回復 |
+
+## Chương 7: Sức khỏe và gia đình (N2)
+
+| # | Màn | Chủ đề | Bẫy chính |
+|---|---|---|---|
+| 31 ✅ | Mổ ruột thừa | 入院と手術 | 差額ベッド代, 限度額, 絶飲食 gồm cả nước |
+| 32 ✅ | Nhà sắp có em bé | 妊娠から出生届まで | 母子手帳, 出生届 trong 14 ngày, 在留資格 cho con trong 30 ngày |
+| 33 ✅ | Gửi con đi nhà trẻ | 保育園に入る | 必着 khác 消印有効; điều kiện かつ |
+| 34 ✅ | Họp phụ huynh | 小学校の個人面談 | Lời góp ý vòng của giáo viên; dị ứng giấu trong tên món |
+| 35 ✅ | Đêm con sốt cao | 夜中の熱性けいれん | Không cho gì vào miệng; khi nào gọi 119, khi nào #8000 |
+
+## Chương 8: Rắc rối đời thường (N2)
+
+| # | Màn | Chủ đề | Bẫy chính |
+|---|---|---|---|
+| 36 ✅ | Cuộc gọi từ "cảnh sát" | 特殊詐欺を見抜く | Số gọi tới giống số cảnh sát không chứng minh điều gì |
+| 37 ✅ | Hai chiếc xe đạp đâm nhau | 自転車事故の対応 | 警察への届出, 診断書, chưa vội ký 示談書 |
+| 38 ✅ | Tám ngày để đổi ý | クーリング・オフ | Ngày nhận giấy là ngày 1; gửi có bằng chứng |
+| 39 ✅ | Bão đổ bộ | 台風と浸水 | Trường gần nhất không dùng được khi ngập; rời đi từ cấp 4 |
+| 40 ✅ | Nước nhỏ từ trần nhà | 上の階からの水漏れ | Tìm đúng nguồn nước; thợ giá rẻ rồi đòi tiền lớn |
+
+## Chương 9: Bản lĩnh công sở (N2–N1)
+
+| # | Màn | Chủ đề | Bẫy chính |
+|---|---|---|---|
+| 41 ✅ | Thăm khách hàng | 取引先への訪問 | Danh thiếp, 上座, nghe ra khách vẫn còn lo |
+| 42 ✅ | Mặc cả cho đẹp | 価格と納期の交渉 | Đơn giá rẻ nhất không phải tổng rẻ nhất; 発送 khác 必着 |
+| 43 ✅ | Khách nổi giận | クレーム対応 | Khiếu nại chính đáng khác カスハラ |
+| 44 ✅ | Lương và lằn ranh | 評価面談とハラスメント | Góp ý khác パワハラ; 様子を見る là chưa làm gì |
+| 45 ✅ | Rời đi cho đẹp | 退職と転職 | Đếm phép còn lại; báo 入管 trong 14 ngày |
+
+## Chương 10: Sống lâu dài (N2–N1)
+
+| # | Màn | Chủ đề | Bẫy chính |
+|---|---|---|---|
+| 46 ✅ | Đám cưới đồng nghiệp | 披露宴に招かれる | Thiệp hồi đáp, ご祝儀, từ kiêng kỵ |
+| 47 ✅ | Đêm viếng cha của sếp | お通夜に参列する | 香典, 焼香, lời chia buồn |
+| 48 ✅ | Mua căn hộ đầu tiên | マンションを買う | 管理費, 修繕積立金, ローン特約, 手付 |
+| 49 ✅ | Xin vĩnh trú | 永住許可を申請する | Đủ hạn nộp thuế và bảo hiểm mới quan trọng; 理由書 |
+| 50 ✅ | Một ngày rất dài | いちばん長い一日 | Màn trùm: một ngày ghép nhiều tình huống từ màn 1 tới 49 |
 
 ---
 

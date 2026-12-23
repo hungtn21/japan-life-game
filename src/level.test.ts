@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import raw from '../content/levels/01-konbini.json';
 import { levels as LEVELS } from '../content';
 import { advance, canAfford, choose, hint, leave, readSign, replay, REPLAY_FEE, score, showScript, startRun, toggleItem, tooSlow, type Run } from './engine';
-import { ruby } from './ja';
+import { dictWords, plain, ruby } from './ja';
 import { levelSchema, type Level } from './schema';
 
 const level = LEVELS[0];
@@ -123,21 +123,38 @@ function wander(lv: Level, seed: number) {
   return { run, steps };
 }
 
-it('có đủ 20 màn, id không trùng, chương tăng dần', () => {
-  expect(LEVELS.length).toBe(20);
-  expect(new Set(LEVELS.map(l => l.id)).size).toBe(20);
-  expect(LEVELS.map(l => l.chapter)).toEqual([...LEVELS.map(l => l.chapter)].sort());
+it('có đủ 50 màn, mỗi chương 5 màn, id khớp thứ tự', () => {
+  expect(LEVELS.map(l => Number(l.id.slice(0, 2)))).toEqual(Array.from({ length: 50 }, (_, i) => i + 1));
+  expect(LEVELS.map(l => l.chapter)).toEqual(LEVELS.map((_, i) => Math.floor(i / 5) + 1));
 });
 
+it('một chữ không có hai cách đọc khác nhau giữa các file furigana', () => {
+  const seen = new Map<string, string>();
+  const clash = dictWords.filter(w => { const old = seen.get(plain(w)); seen.set(plain(w), old ?? w); return old && old !== w; });
+  expect(clash).toEqual([]);
+});
+
+/** Từ màn 21 câu thoại dài hơn hẳn nên đồng hồ được nới lại, rồi ngắn dần lần nữa. */
+const SEASON2 = 20;
 it('độ khó tăng dần: giọng nhanh dần, gợi ý ít dần, đồng hồ ngắn dần', () => {
   LEVELS.slice(1).forEach((l, i) => expect(l.rate, l.id).toBeGreaterThanOrEqual(LEVELS[i].rate));
   const timers = LEVELS.map(l => l.timer ?? Infinity);
-  timers.slice(1).forEach((t, i) => expect(t, LEVELS[i + 1].id).toBeLessThanOrEqual(timers[i]));
-  const perChapter = [1, 2, 3, 4].map(c => {
+  timers.slice(1).forEach((t, i) => { if (i + 1 !== SEASON2) expect(t, LEVELS[i + 1].id).toBeLessThanOrEqual(timers[i]); });
+  const perChapter = [...new Set(LEVELS.map(l => l.chapter))].map(c => {
     const all = LEVELS.filter(l => l.chapter === c).flatMap(l => Object.values(l.scenes)).flatMap(s => (s.challenge ? [s.challenge.hints.length] : []));
     return all.reduce((a, b) => a + b, 0) / all.length;
   });
   expect(perChapter).toEqual([...perChapter].sort((a, b) => b - a));
+});
+
+it('từ chương 5, lời thoại dài hơn hẳn và mỗi màn nhiều thử thách hơn trước', () => {
+  const stat = [[1, 2, 3, 4], [5], [6], [7], [8], [9], [10]].map(cs => {
+    const lvs = LEVELS.filter(l => cs.includes(l.chapter)), scenes = lvs.flatMap(l => Object.values(l.scenes));
+    const said = scenes.flatMap(s => (s.ja ? [plain(s.ja).length] : []));
+    return { long: said.reduce((a, b) => a + b, 0) / said.length, tasks: scenes.filter(s => s.challenge).length / lvs.length };
+  });
+  const [old, ...rest] = stat;
+  rest.forEach((s, i) => { expect(s.long, `chương ${i + 5}: độ dài`).toBeGreaterThan(old.long * 1.4); expect(s.tasks, `chương ${i + 5}: thử thách`).toBeGreaterThan(old.tasks); });
 });
 
 describe.each(LEVELS.map(l => [l.id, l] as const))('%s', (_, lv) => {
@@ -195,7 +212,7 @@ describe.each(LEVELS.map(l => [l.id, l] as const))('%s', (_, lv) => {
       ...Object.values(lv.items).flatMap(i => [i.name, i.label, i.why]), ...Object.values(lv.signs).flatMap(s => [s.ja, s.narr]),
       ...Object.values(lv.notes).flatMap(n => [n.title, n.body]),
     ].filter((t): t is string => !!t);
-    const bare = texts.map(ruby).map(t => t.replace(/\{[^}]+\}/g, '')).filter(t => /[一-龯々]/.test(t));
+    const bare = texts.map(t => ruby(t, lv.chapter)).map(t => t.replace(/\{[^}]+\}/g, '')).filter(t => /[一-龯々]/.test(t));
     expect(bare).toEqual([]);
   });
 });

@@ -4,7 +4,7 @@ import {
   advance, basketTotal, canAfford, choose, hint, leave, readSign, replay, REPLAY_FEE, score, SCRIPT_FEE,
   showScript, startRun, toggleItem, tooSlow, useText, type Run,
 } from './engine';
-import { Ja, plain, Vi } from './ja';
+import { Chapter, Ja, plain, Vi } from './ja';
 import type { Item, Level, Option, Scene } from './schema';
 import { hush, speak, useHasJaVoice } from './speech';
 import { LevelMap } from './LevelMap';
@@ -32,8 +32,8 @@ export function App() {
     <>
       {screen.name === 'title' && <Title {...common} />}
       {screen.name === 'map' && <LevelMap {...common} />}
-      {screen.name === 'play' && <Play key={screen.level.id} {...common} level={screen.level} />}
-      {screen.name === 'result' && <Result {...common} level={screen.level} run={screen.run} />}
+      {screen.name === 'play' && <Chapter value={screen.level.chapter}><Play key={screen.level.id} {...common} level={screen.level} /></Chapter>}
+      {screen.name === 'result' && <Chapter value={screen.level.chapter}><Result {...common} level={screen.level} run={screen.run} /></Chapter>}
       {screen.name === 'book' && <Book {...common} />}
       {screen.name === 'backup' && <Backup {...common} />}
     </>
@@ -282,7 +282,7 @@ function Play(c: Common & { level: Level }) {
             {s.ja && (
               <div className="say">
                 <b lang="ja" className="who">{s.speaker}</b>
-                {text ? <p className="line"><Ja text={fill(s.ja)} furi={save.furi} /></p>
+                {text ? <p className={plain(s.ja).length > 60 ? 'line long' : 'line'} tabIndex={plain(s.ja).length > 60 ? 0 : undefined}><Ja text={fill(s.ja)} furi={save.furi} /></p>
                   : <p className={`listen${talking ? ' on' : ''}`}><span className="bars" aria-hidden><i /><i /><i /><i /><i /></span>{talking ? 'Đang nói...' : 'Bạn nghe được gì?'}</p>}
                 {hasVoice && (
                   <div className="ears">
@@ -434,7 +434,7 @@ function Book({ save, go }: Common) {
         <div key={l.id}>
           <h2>{l.title}</h2>
           <p className="soft">{save.notes[l.id].length}/{Object.keys(l.notes).length} mục. Rẽ hướng khác, xem kỹ cửa hàng để mở thêm.</p>
-          <Notes level={l} ids={save.notes[l.id]} />
+          <Chapter value={l.chapter}><Notes level={l} ids={save.notes[l.id]} /></Chapter>
         </div>
       ))}
       <button className="btn wide center" onClick={() => go({ name: 'title' })}>Về màn hình chính</button>

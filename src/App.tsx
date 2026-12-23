@@ -7,13 +7,13 @@ import {
 import { Ja, plain, Vi } from './ja';
 import type { Item, Level, Option, Scene } from './schema';
 import { hush, speak, useHasJaVoice } from './speech';
+import { LevelMap } from './LevelMap';
 import { Stage } from './Stage';
 import { fromCode, load, persist, toCode, type Save } from './store';
 import { ItemArt, LOOKS } from './world';
 
-const CHAPTERS = ['Những ngày đầu', 'Ổn định cuộc sống', 'Sinh hoạt hằng ngày', 'Thử thách người lớn'];
 type Screen = { name: 'title' } | { name: 'map' } | { name: 'play'; level: Level } | { name: 'result'; level: Level; run: Run } | { name: 'book' } | { name: 'backup' };
-type Common = { save: Save; update: (p: Partial<Save>) => void; go: (s: Screen) => void };
+export type Common = { save: Save; update: (p: Partial<Save>) => void; go: (s: Screen) => void };
 
 const yen = (n: number) => `${n.toLocaleString('en-US')}円`;
 const Stars = ({ n }: { n: number }) => <span className="stars" role="img" aria-label={`${n} trên 3 sao`}>{'★'.repeat(n)}<i>{'★'.repeat(3 - n)}</i></span>;
@@ -54,28 +54,6 @@ function Settings({ save, update }: Common) {
 
 const passed = (save: Save, i: number) => i < 0 || (save.stars[levels[i].id] ?? 0) > 0;
 const nextLevel = (save: Save) => Math.max(0, levels.findIndex((_, i) => !passed(save, i)));
-
-function LevelMap({ save, go }: Common) {
-  const total = levels.reduce((n, l) => n + (save.stars[l.id] ?? 0), 0);
-  return (
-    <main className="page">
-      <div className="bar"><button className="pill" onClick={() => go({ name: 'title' })}>Quay lại</button><span className="pill">{total}/{levels.length * 3} sao</span><Money n={save.money} /></div>
-      {CHAPTERS.map((name, k) => (
-        <section key={name}>
-          <h2>Chương {k + 1}: {name}</h2>
-          <div className="map">
-            {levels.map((l, i) => l.chapter === k + 1 && (
-              <button key={l.id} disabled={!passed(save, i - 1) && !passed(save, i)} onClick={() => go({ name: 'play', level: l })}>
-                <b>{i + 1}</b><span>{l.title}<small lang="ja">{l.titleJa}</small></span><Stars n={save.stars[l.id] ?? 0} />
-              </button>
-            ))}
-          </div>
-        </section>
-      ))}
-      <p>Được ít nhất 1 sao thì mở màn kế tiếp.</p>
-    </main>
-  );
-}
 
 function Title(c: Common) {
   const cur = nextLevel(c.save);
@@ -269,7 +247,7 @@ function Play(c: Common & { level: Level }) {
       <div className="toast" role="status">{toast && <p>{toast.text}</p>}</div>
 
       {free && !look && (
-        <p className="goal"><b><Vi text={s.explore!.goal} furi={save.furi} /></b><span>Chạm vào sàn để đi, chạm vào đồ vật để xem. Bàn phím: ← → và E.</span></p>
+        <p className="goal"><b><Vi text={s.explore!.goal} furi={save.furi} /></b><span>Chạm sàn để đi, chạm đồ vật để xem, kéo để xoay góc nhìn. Bàn phím: mũi tên và E.</span></p>
       )}
 
       {look && (

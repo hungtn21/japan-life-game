@@ -1,0 +1,105 @@
+import { ask, cloze, form, good, level, life, main, miss, npc, odd, order, phrase, prop, scene, side, vocab, walk } from './_dsl';
+
+const eigyo = '営業の林さん', gin = '銀行の融資担当', takken = '宅建士', rinjin = '管理人さん';
+export default level({
+  id: '48-jutaku', chapter: 10, rate: 1.4, timer: 11, title: 'Mua căn hộ đầu tiên', titleJa: 'マンションを買う',
+  intro: 'Bạn tìm được một căn hộ cũ giá 3.980 man. Bạn đi làm lâu năm nhưng chưa có vĩnh trú. Từ tiền hằng tháng tới một dòng nhỏ trong hợp đồng, chỗ nào nghe sót cũng tính bằng triệu yên.',
+  missions: [main('loan', 'Vay được đúng cách'), main('contract', 'Không ký khi chưa hiểu'), side('monthly', 'Tính đúng chi phí hằng tháng'), side('arrears', 'Không gánh nợ của chủ cũ'), side('deadline', 'Giữ được quyền hủy khi vay trượt')],
+  places: {
+    mansion: { theme: 'corridor', width: 2300, props: [prop('door', 300, '305'), prop('window', 640), prop('board', 1080, '掲示板', { w: 260, c: '#5a7f8c', id: 'keiji', label: 'Bảng thông báo' }), prop('elevator', 1500, ''), prop('plant', 1760), prop('door', 2060, '管理室')], npcs: [npc(eigyo, 'suit', 820, { id: 'hayashi', label: 'Hayashi' }), npc(rinjin, 'uncle', 1900)] },
+    bank: { theme: 'office', width: 2100, props: [prop('machine', 340, 'ATM', { c: '#2f6fb5' }), prop('seats', 660, '', { c: '#2f6fb5', w: 190 }), prop('counter', 1280, '住宅ローン', { w: 420, c: '#2f6fb5' }), prop('plant', 1660), prop('clock', 960)], npcs: [npc(gin, 'suitF', 1280, { behind: true })] },
+    agency: { theme: 'office', width: 2300, props: [prop('board', 400, '物件情報', { w: 300, c: '#e8643c' }), prop('desk', 1040, ''), prop('counter', 1620, 'ご契約', { w: 380, c: '#e8643c' }), prop('plant', 1960), prop('clock', 1320)], npcs: [npc(eigyo, 'suit', 860), npc(takken, 'suitF', 1620, { behind: true })] },
+    room: { theme: 'room', width: 1900, props: [prop('window', 520, 'night'), prop('table', 860, ''), prop('phone', 1240, '', { id: 'phone', label: 'Điện thoại' }), prop('sofa', 1560, '')] },
+  },
+  signs: { keiji: { title: 'Thông báo của ban quản trị', ja: '修繕積立金改定のお知らせ\n長期修繕計画に基づき、2029年4月分より\n月額9,800円 → 19,600円に改定予定です', narr: 'Tờ giấy đã hơi ngả vàng, nằm ở góc dưới.', notes: ['l-shuzen'] } },
+  start: 'price',
+  scenes: {
+    price: scene('mansion', 685, eigyo, 'こちら、築12年で3980万円です。毎月のお支払いは、ローンが約10万円。それとは別に、管理費が1万2000円、修繕積立金が9800円かかります。駐車場は、お使いになる場合だけ、プラス1万5000円ですね。', 'Căn này 12 năm tuổi, giá 3.980 man. Hằng tháng tiền vay khoảng 10 man. Ngoài ra có phí quản lý 12.000 yên, quỹ sửa chữa 9.800 yên. Chỗ đậu xe thì dùng mới tính, thêm 15.000 yên.', { narr: 'Bạn không có xe.', ...form('Tính tiền hằng tháng.', [['毎月の合計', '約12万1800円/約13万6800円/約10万円/約11万2000円', 0], ['完済後もかかるもの', '管理費と修繕積立金/ローンだけ/何もかからない', 0]], [],
+      good('*Tính đúng', 'look', '100.000 + 12.000 + 9.800. Trả hết nợ rồi thì hai khoản sau vẫn còn.', { completes: ['monthly'], notes: ['v-kanrihi'] }), miss('*Tính sót hoặc tính thừa', 'look', 'Vay 10 man + 12.000 + 9.800 = khoảng 121.800 yên. Không có xe thì bỏ khoản 15.000.', { notes: ['v-kanrihi'] })) }),
+    look: scene('mansion', 685, '', '', '', walk('Đi xem khu chung, đọc bảng thông báo, rồi quay lại hỏi Hayashi.', { hayashi: 'ask1' })),
+    ask1: scene('mansion', 685, eigyo, '共用部分もきれいでしょう。管理が行き届いているのが、このマンションの自慢なんです。何か気になる点はございましたか。もちろん、いい点だけでなく、何でもお聞きください。', 'Khu chung cũng sạch đẹp nhỉ. Quản lý chu đáo là niềm tự hào của tòa nhà này. Anh/chị có điểm nào băn khoăn không? Tất nhiên không chỉ điểm tốt, cứ hỏi thoải mái.',
+      ask('Bạn hỏi gì?', [], [
+        good('修繕積立金が倍になる予定だそうですが、長期修繕計画を見せていただけますか。', 'bank1', 'Quỹ sửa chữa thấp lúc đầu rồi tăng dần là chuyện thường. Xem 長期修繕計画 để biết tăng tới đâu.', { notes: ['l-shuzen'] }),
+        odd('修繕積立金は、ずっと9800円のままですか。', 'bank1', 'Hỏi đúng chủ đề, nhưng thông tin đã dán ngay trên bảng.', { notes: ['l-shuzen'] }),
+        miss('修繕積立金は、使わなければ退去のときに返ってきますよね。', 'bank1', 'Đây là quỹ chung của tòa nhà, bán nhà cũng không được hoàn lại.', { notes: ['l-shuzen'] })])),
+    bank1: scene('bank', 1140, gin, '当行では、永住許可をお持ちでないお客様には、物件価格の2割以上を頭金としてご用意いただいております。諸費用につきましては、ご融資の対象に含まれませんので、別途、現金でのお支払いとなります。なお、基準は金融機関によって異なります。', 'Với khách chưa có vĩnh trú, ngân hàng chúng tôi yêu cầu trả trước từ 20% giá nhà. Các chi phí phụ không nằm trong khoản vay nên phải trả riêng bằng tiền mặt. Tiêu chuẩn mỗi ngân hàng một khác ạ.', { narr: 'Hayashi ước tính 諸費用 khoảng 280 man.', ...form('Cần chuẩn bị bao nhiêu?', [['頭金（最低額）', '796万円/398万円/280万円', 0], ['自己資金の合計', '約1076万円/約796万円/約516万円', 0], ['借りる額', '3184万円/3980万円/3464万円', 0]], [],
+      good('*Tính đúng cả ba', 'bank2', '3.980 × 20% = 796. Cộng 280 chi phí phụ là 1.076 man tiền túi. Vay 3.184.', { notes: ['v-atamakin', 'l-flat35'] }), miss('*Quên một khoản', 'bank2', '頭金 796 man + 諸費用 280 man = 1.076 man. Phần vay là 3.980 − 796 = 3.184.', { notes: ['v-atamakin', 'l-flat35'] })) }),
+    bank2: scene('bank', 1140, gin, '変動金利ですと、返済額の見直しは5年ごとで、金利が上がりましても、次の返済額は、それまでの1.25倍までに抑えられます。ただ、抑えられた分のお利息がなくなるわけではございませんので、その点はご承知おきください。', 'Với lãi thả nổi, tiền trả mỗi tháng xem lại 5 năm một lần, lãi có tăng thì mức mới cũng không quá 1,25 lần mức cũ. Tuy nhiên phần lãi bị chặn đó không mất đi, xin anh/chị lưu ý.',
+      ask('Bạn hiểu sao?', [], [
+        good('*Tiền trả tăng chậm, nhưng phần lãi chưa trả có thể dồn lại về sau', 'bank3', 'Đó là 未払利息. Trần 1,25 lần bảo vệ túi tiền hằng tháng, không xóa nợ. Nhiều ngân hàng dùng quy tắc này, không phải tất cả.', { notes: ['l-hendo'] }),
+        miss('*Lãi có tăng mấy thì tổng tiền trả cũng chỉ tăng tối đa 1,25 lần', 'bank3', '1,25 lần là trần của tiền trả mỗi tháng ở một lần xem lại, không phải của tổng số tiền.', { notes: ['l-hendo'] }),
+        miss('*Trong 5 năm đầu lãi suất được cố định', 'bank3', 'Chỉ số tiền trả giữ nguyên. Lãi suất vẫn chạy, nên tỷ lệ gốc và lãi bên trong thay đổi.', { notes: ['l-hendo'] })])),
+    bank3: scene('bank', 1140, '', '', '', cloze('Bạn muốn biết phương án an toàn hơn.', '金利の上昇に＿＿、全期間固定の場合の返済額も試算していただけますか。', [], [
+      good('備えて', 'push', '〜に備えて = để phòng khi. So hai bảng tính cạnh nhau rồi hãy chọn.', { notes: ['p-sonaete'] }),
+      miss('従って', 'push', '〜に従って = theo, càng ... càng. Không diễn đạt ý phòng xa.', { notes: ['p-sonaete'] }),
+      miss('反して', 'push', '〜に反して = trái với.', { notes: ['p-sonaete'] })])),
+    push: scene('agency', 725, eigyo, '実は本日、もうお一方、前向きにご検討中の方がいらっしゃいまして。申込書だけでも先にいただければ、一番手としてお部屋を押さえられます。お金は一切かかりませんし、ご契約の前でしたら、撤回も可能ですので。', 'Thật ra hôm nay còn một khách nữa đang tính mua. Nếu anh/chị nộp trước đơn đăng ký thôi thì được giữ quyền số một. Hoàn toàn không mất tiền, và trước khi ký hợp đồng thì vẫn rút lại được.',
+      ask('Bạn đáp thế nào?', [], [
+        good('撤回できることと費用がかからないことを、書面に書いていただけるなら、申し込みます。', 'explain', 'Đơn 申込 khác với 契約. Xin ghi lời nói ra giấy là cách giữ chỗ mà không tự trói mình.', { notes: ['v-moshikomi'] }),
+        odd('では、また来週、考えてからお返事します。', 'explain', 'An toàn, nhưng nếu thật sự muốn mua thì đơn đăng ký không ràng buộc gì.', { notes: ['v-moshikomi'] }),
+        miss('では、手付金を今日お支払いして、確実に押さえます。', 'explain', '手付金 trả khi ký hợp đồng, sau khi nghe 重要事項説明. Đừng đưa tiền vì bị giục.', { notes: ['v-moshikomi'] })])),
+    explain: scene('agency', 1480, takken, '宅地建物取引士の森と申します。ご契約に先立ちまして、重要事項をご説明いたします。こちらが宅建士証でございます。まず、前の所有者様に、管理費と修繕積立金の滞納が合わせて18万円ございます。こちらは決済日までに売主様が精算する旨、特約に記載しております。', 'Tôi là Mori, chuyên viên giao dịch nhà đất. Trước khi ký, tôi xin giải thích các điểm quan trọng. Đây là thẻ hành nghề. Trước hết, chủ cũ còn nợ phí quản lý và quỹ sửa chữa tổng 18 man. Điều khoản đặc biệt ghi rõ bên bán sẽ thanh toán hết trước ngày quyết toán.',
+      ask('Bạn đáp thế nào?', [], [
+        good('決済の日に、精算済みだと分かる書類を確認できますか。', 'hazard', 'Nợ này theo căn hộ sang chủ mới. Có 特約 rồi vẫn nên nhìn tận mắt giấy đã trả.', { completes: ['arrears'], notes: ['v-taino'] }),
+        odd('それは売主さんの問題ですから、私には関係ありませんね。', 'hazard', 'Nếu bên bán không trả, ban quản trị có thể đòi chính bạn.', { notes: ['v-taino'] }),
+        miss('分かりました。18万円は私が払えばいいんですね。', 'hazard', '売主様が精算する = bên bán trả. Bạn vừa tự nhận nợ của người khác.', { notes: ['v-taino'] })])),
+    hazard: scene('agency', 1480, takken, '次に、水害のリスクでございます。市のハザードマップでは、当該地域は浸水想定区域に入っておりまして、想定される深さは0.5メートルから3メートル未満です。お部屋は3階ですが、電気設備と駐車場は1階にございます。', 'Tiếp theo là rủi ro ngập lụt. Theo bản đồ nguy cơ của thành phố, khu này nằm trong vùng có thể ngập, độ sâu dự kiến từ 0,5 đến dưới 3 mét. Căn hộ ở tầng 3, nhưng hệ thống điện và bãi xe ở tầng 1.',
+      ask('Điều gì đáng lo nhất?', [], [
+        good('*Phòng không ngập, nhưng tầng 1 ngập thì mất điện, thang máy và nước cũng có thể dừng', 'tetsuke', 'Người nói đã cố ý nhắc 電気設備は1階. Hỏi thêm về phương án của tòa nhà và bảo hiểm 水災.', { notes: ['v-shinsui'] }),
+        miss('*Không có gì, vì phòng ở tầng 3', 'tetsuke', 'Bỏ sót nửa câu sau. Không có điện thì tầng 3 cũng khó ở.', { notes: ['v-shinsui'] }),
+        miss('*Căn phòng sẽ ngập tới 3 mét', 'tetsuke', 'Độ sâu tính từ mặt đất. Tầng 3 cao hơn mức đó.', { notes: ['v-shinsui'] })])),
+    tetsuke: scene('agency', 1480, takken, '続いて、解除についてです。ご自身のご都合でおやめになる場合、売主様が履行に着手するまででしたら、手付金200万円を放棄していただくことで解除できます。着手後は、違約金として売買代金の1割を申し受けます。', 'Tiếp theo là việc hủy. Nếu anh/chị đổi ý vì lý do riêng, chừng nào bên bán chưa bắt tay thực hiện hợp đồng thì hủy được bằng cách bỏ 200 man tiền đặt cọc. Sau đó thì phạt 10% giá bán.',
+      ask('Nếu đổi ý sớm, bạn mất bao nhiêu?', [], [
+        good('*200 man tiền cọc', 'tokuyaku', '手付金を放棄 = bỏ luôn tiền cọc. Muộn hơn là 10% của 3.980 man.', { notes: ['v-tetsuke'] }),
+        miss('*Không mất gì, cọc được trả lại', 'tokuyaku', 'Cọc chỉ trả lại khi hủy theo ローン特約. Đổi ý vì lý do riêng thì mất.', { notes: ['v-tetsuke'] }),
+        miss('*398 man', 'tokuyaku', 'Đó là mức phạt khi bên bán đã bắt tay thực hiện.', { notes: ['v-tetsuke'] })])),
+    tokuyaku: scene('agency', 1480, takken, '一方、融資がお受けになれなかった場合は別です。2月15日までに承認が得られず、2月22日までにお申し出いただければ、契約は白紙となり、手付金は全額お返しいたします。対象は、あおば銀行とみなと銀行の2行で、両方にお申し込みいただくことが条件です。', 'Còn trường hợp không vay được thì khác. Nếu đến 15/2 chưa được duyệt và anh/chị báo trước 22/2, hợp đồng coi như chưa có và cọc trả lại toàn bộ. Áp dụng cho hai ngân hàng Aoba và Minato, với điều kiện phải nộp đơn cả hai.',
+      form('Ghi lại điều khoản ローン特約.', [['承認の期日', '2月15日/2月22日/2月25日', 0], ['解除を申し出る期限', '2月22日/2月15日/期限なし', 0], ['申し込む銀行', '2行とも/どちらか1行/どこでもよい', 0]], [],
+        good('*Ghi đủ ba điều kiện', 'sign', '白紙 = coi như chưa từng ký. Nhưng quá hạn báo là mất quyền này.', { notes: ['l-loan'] }), miss('*Ghi nhầm', 'sign', 'Duyệt: 15/2. Báo hủy: 22/2. Phải nộp cả hai ngân hàng.', { notes: ['l-loan'] }))),
+    sign: scene('agency', 1480, takken, 'ご説明は以上でございます。長時間お疲れ様でした。ご納得いただけましたら、こちらにご署名をお願いいたします。もしご不明な点が残っているようでしたら、本日はお持ち帰りになって、後日改めてでも構いません。', 'Phần giải thích đến đây là hết. Anh/chị vất vả rồi. Nếu đã thông, xin ký vào đây. Còn nếu vẫn có điểm chưa rõ thì hôm nay cứ mang về, hôm khác ký cũng được ạ.', { narr: 'Có một dòng bạn không hiểu: 契約不適合責任 - 引渡しから3か月.', ...ask('Bạn làm gì?', [], [
+      good('署名の前に、この「契約不適合責任」が3か月というのは、どういう意味か教えてください。', 'reject', 'Lỗi ẩn của nhà phát hiện trong 3 tháng sau khi nhận thì bên bán còn chịu trách nhiệm. Chưa hiểu thì chưa ký.', { completes: ['contract'], notes: ['v-futekigo'] }),
+      odd('とりあえず署名して、家で調べます。', 'reject', '署名 là xác nhận đã nghe và hiểu. Tra sau thì đã muộn.', { completes: ['contract'], notes: ['v-futekigo'] }),
+      miss('3か月間は、返品できるという意味ですね。分かりました。', 'reject', 'Không phải quyền trả nhà. Chỉ là thời hạn bên bán chịu trách nhiệm về lỗi không khớp hợp đồng.', { notes: ['v-futekigo'] })]) }),
+    reject: scene('room', 1105, gin, 'あおば銀行でございます。お申し込みいただいておりました住宅ローンの件ですが、慎重に検討いたしました結果、誠に残念ながら、今回はご希望に添いかねることとなりました。何とぞご了承くださいますよう、お願い申し上げます。', 'Đây là ngân hàng Aoba. Về đơn vay mua nhà của anh/chị, sau khi xem xét kỹ, rất tiếc lần này chúng tôi không thể đáp ứng. Mong anh/chị thông cảm.', { narr: 'Ngày 9 tháng 2. Ngân hàng Minato vẫn chưa trả lời.', ...ask('Bạn làm gì ngay?', [], [
+      good('*Báo cho Hayashi, giục Minato trả lời trước 15/2 và khoanh đỏ ngày 22/2', 'tellagent', 'Còn một ngân hàng nên chưa hủy được, nhưng phải canh hạn báo từ bây giờ.', { completes: ['deadline'], notes: ['p-soikaneru'] }),
+      miss('*Gọi đòi hủy hợp đồng và lấy lại cọc luôn hôm nay', 'tellagent', 'Điều kiện là cả hai ngân hàng. Chưa có kết quả của Minato thì chưa đủ điều kiện.', { notes: ['p-soikaneru'] }),
+      miss('*Chờ Minato trả lời, lúc nào có thì tính, không cần báo ai', 'latecall', 'Nếu Minato trễ quá 22/2 mà bạn chưa báo, 200 man có thể mất.', { notes: ['p-soikaneru'] })]) }),
+    latecall: scene('room', 1105, eigyo, 'あおば銀行の件、銀行さんから伺って驚きました。もしみなと銀行の回答が遅れて、22日までにお申し出がないと、手付金をお返しできなくなるところでしたよ。こういうときは、すぐにお電話くださいね。', 'Tôi nghe bên ngân hàng nói chuyện Aoba mà giật mình. Nếu Minato trả lời trễ mà đến 22 anh/chị chưa báo thì suýt nữa không trả lại cọc được. Những lúc thế này nhớ gọi ngay cho tôi nhé.', { next: 'tellagent' }),
+    tellagent: scene('room', 1105, '', '', '', order('Nói với Hayashi.', 'みなと銀行の/結果が/15日までに/出ない場合は、/特約による解除を/22日までに/書面で申し出ます', [],
+      good('*Rõ ngày, rõ căn cứ', 'approve', 'Nêu điều kiện, căn cứ, hạn, hình thức. Bằng văn bản để có dấu vết.', { notes: ['p-tokuyaku'] }), miss('*Lẫn hai mốc ngày', 'approve', '15/2 là hạn kết quả, 22/2 là hạn báo hủy.', { notes: ['p-tokuyaku'] }))),
+    approve: scene('bank', 1140, gin, 'みなと銀行でございます。お待たせいたしました。ご融資の承認が下りましたので、ご連絡いたしました。ただし、決済日まで、新たなお借り入れや転職をなさいますと、承認が取り消される場合がございますので、くれぐれもご注意ください。', 'Ngân hàng Minato đây ạ. Xin lỗi đã để anh/chị chờ. Khoản vay đã được duyệt. Tuy nhiên, từ nay tới ngày quyết toán, nếu vay thêm chỗ khác hoặc đổi việc thì có thể bị hủy duyệt, mong anh/chị hết sức lưu ý.', { narr: 'Ngày 13 tháng 2.', ...ask('Tuần này bạn định mua ô tô trả góp để chở đồ. Giờ sao?', [], [
+      good('*Hoãn lại, tới sau ngày quyết toán mới tính', 'settle', '新たなお借り入れ gồm cả mua trả góp. Đợi nhà xong đã.', { completes: ['loan'], notes: ['v-shonin'] }),
+      miss('*Vẫn mua, vì đã được duyệt rồi', 'settle', 'Duyệt chưa phải đã giải ngân. Họ vừa nói có thể hủy.', { notes: ['v-shonin'] }),
+      odd('*Vẫn mua, nhưng báo cho ngân hàng sau', 'settle', 'Báo sau thì khoản nợ đã nằm trong hồ sơ tín dụng rồi.', { notes: ['v-shonin'] })]) }),
+    settle: scene('agency', 1480, takken, '本日はおめでとうございます。残代金のお支払いと同時に、所有権の移転登記を申請し、鍵をお渡しいたします。売主様からお預かりした書類は、こちらにまとめてございます。お振り込みの前に、何かご確認になりたいことはございますか。', 'Xin chúc mừng anh/chị hôm nay. Cùng lúc trả nốt tiền, chúng tôi sẽ nộp đơn đăng ký chuyển quyền sở hữu và trao chìa khóa. Giấy tờ bên bán gửi tôi đã gom ở đây. Trước khi chuyển tiền, anh/chị muốn kiểm tra gì không ạ?',
+      ask('Bạn nói gì?', [], [
+        good('滞納分の精算が済んでいることを、書類で確認させてください。', 'greet', 'Kiểm TRƯỚC khi chuyển tiền. Tiền đi rồi thì hết đòn bẩy.', { notes: ['v-kessai'] }),
+        odd('特にありません。先に振り込みます。', 'greet', 'Bạn từng hẹn sẽ xem giấy thanh toán khoản nợ 18 man.', { notes: ['v-kessai'] }),
+        miss('先に鍵をもらってから、来月振り込んでもいいですか。', 'greet', '同時に: tiền, đăng ký và chìa khóa trao cùng một lúc.', { notes: ['v-kessai'] })])),
+    greet: scene('mansion', 1765, rinjin, '305号室に越してこられた方ですね。ここは皆さん長くお住まいで、来月の第2日曜に管理組合の総会があるんですよ。欠席される場合は、委任状だけでも出していただけると助かります。それが集まらないと、何も決められませんのでね。', 'Anh/chị mới dọn vào phòng 305 nhỉ. Ở đây ai cũng ở lâu cả, Chủ nhật thứ hai tháng sau có đại hội ban quản trị. Nếu vắng thì nhờ nộp giấy ủy quyền thôi cũng được. Không gom đủ thì chẳng quyết được gì đâu.',
+      ask('Bạn đáp thế nào?', [], [
+        good('よろしくお願いします。修繕のことも気になるので、出席させていただきます。', 'fin', 'Giờ bạn là chủ sở hữu, có quyền biểu quyết. Chuyện tăng quỹ sửa chữa được quyết ở chính buổi này.', { notes: ['v-sokai'] }),
+        odd('忙しいので、委任状を出しておきます。', 'fin', 'Được, nhưng bạn giao lá phiếu của mình cho người khác.', { notes: ['v-sokai'] }),
+        miss('私は外国人なので、参加しなくてもいいですよね。', 'fin', 'Chủ căn hộ nào cũng là thành viên 管理組合, không liên quan quốc tịch.', { notes: ['v-sokai'] })])),
+    fin: scene('mansion', 1765, rinjin, 'おお、それは頼もしい。若い方が来てくれると、みんな喜びますよ。何か困ったことがあったら、いつでも管理室に声をかけてくださいね。', 'Ồ, đáng tin quá. Có người trẻ tới thì ai cũng mừng. Có gì khó cứ gọi tôi ở phòng quản lý nhé.', { narr: 'Bạn tra chìa vào ổ. Lần đầu tiên ở Nhật, cánh cửa này là của bạn.', end: true }),
+  },
+  notes: {
+    'v-kanrihi': vocab('管理費／修繕積立金', 'Phí quản lý / quỹ sửa chữa lớn. Trả suốt đời, kể cả khi hết nợ.'),
+    'l-shuzen': { ...life('Quỹ sửa chữa có thể tăng', 'Hỏi 長期修繕計画 xem quỹ sẽ đổi thế nào, và chủ cũ có nợ phí không, hợp đồng có bắt bạn nhận nợ đó không.', 'https://www.mansion-info.mlit.go.jp/manshion_kanri/329/'), checkedAt: '2026-12-23' },
+    'v-atamakin': vocab('頭金／諸費用', 'Tiền trả trước / chi phí phụ: môi giới, đăng ký, thuế, bảo hiểm...'),
+    'l-flat35': { ...life('Vay mua nhà khi chưa có vĩnh trú', '【フラット35】 yêu cầu người nước ngoài phải là 永住者 hoặc 特別永住者. Một số ngân hàng vẫn cho vay khi chưa có, điều kiện mỗi nơi một khác.', 'https://www.flat35.com/loan/lineup/flat35/conditions/index.html'), checkedAt: '2026-12-23' },
+    'l-hendo': { ...life('Lãi thả nổi và 未払利息', 'Nhiều ngân hàng xem lại tiền trả 5 năm một lần, tăng tối đa 125%. Lãi tăng mạnh thì phần lãi không trả kịp sẽ dồn lại. Cách xử lý tùy ngân hàng.', 'https://www.zenginkyo.or.jp/article/tag-d/7824/'), checkedAt: '2026-12-23' },
+    'p-sonaete': phrase('〜に備えて', 'Để phòng khi. 試算 = tính thử.'),
+    'v-moshikomi': vocab('申込／契約', 'Đăng ký giữ chỗ (rút được) / hợp đồng (ràng buộc).'),
+    'v-taino': vocab('滞納／精算', 'Nợ đọng / thanh toán dứt điểm.'),
+    'v-shinsui': vocab('浸水想定区域', 'Vùng có thể ngập trên bản đồ nguy cơ.'),
+    'v-tetsuke': vocab('手付金／違約金', 'Tiền cọc / tiền phạt vi phạm.'),
+    'l-loan': { ...life('ローン特約', 'Không vay được theo điều khoản thì hợp đồng hủy vô điều kiện, cọc được trả lại. Phải nộp đơn ở đúng các ngân hàng ghi trong hợp đồng.', 'https://www.retio.or.jp/info/qa/qa6/'), checkedAt: '2026-12-23' },
+    'v-futekigo': vocab('契約不適合責任', 'Trách nhiệm của bên bán khi nhà không đúng như hợp đồng, ví dụ dột, mối.'),
+    'p-soikaneru': phrase('ご希望に添いかねることとなりました', 'Câu từ chối trang trọng: hồ sơ trượt. 〜かねる = không thể.'),
+    'p-tokuyaku': phrase('特約による解除を申し出ます', 'Xin hủy theo điều khoản đặc biệt.'),
+    'v-shonin': vocab('承認が下りる', 'Được duyệt. Tới lúc giải ngân vẫn có thể bị hủy.'),
+    'v-kessai': vocab('決済／移転登記', 'Ngày trả hết tiền, giao nhà / đăng ký chuyển quyền sở hữu.'),
+    'v-sokai': vocab('管理組合の総会／委任状', 'Đại hội chủ căn hộ / giấy ủy quyền.'),
+  },
+});

@@ -48,7 +48,7 @@ Người chơi là người Việt, trình độ khoảng **N3**, mới sang Nh�
 | C2 | Đục lỗ | 「レジ袋は＿＿です」→ 大丈夫 / 大変 / 大切 | P0 |
 | C3 | Chọn đúng vật/nút trong cảnh | Bấm đúng nút 「チャージ」 trên máy bán vé | P0 |
 | C4 | Sắp xếp câu | [まで][新宿][いくら][ですか] | P1 |
-| C10 | Giới hạn giờ trả lời (chương 4) | 12–25 giây sau khi nghe xong, ghép câu và điền phiếu được thêm giờ | P0 |
+| C10 | Giới hạn giờ trả lời (từ chương 4) | 10–25 giây sau khi nghe xong, ghép câu và điền phiếu được thêm giờ | P0 |
 | C5 | Nghe rồi phản ứng. **Lời nhân viên mặc định không hiện chữ** | Nghe gọi rồi tự đi tới đúng quầy | P0 |
 | C6 | Điền biểu mẫu | Điền 氏名, 住所, 生年月日 vào tờ khai | P1 |
 | C7 | Chọn mức lịch sự | Cùng một ý, chọn câu hợp với sếp / bạn bè | P1 |

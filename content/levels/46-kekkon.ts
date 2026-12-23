@@ -1,0 +1,102 @@
+import { ask, cloze, form, good, item, level, life, main, miss, npc, odd, order, phrase, prop, scene, side, vocab, walk } from './_dsl';
+
+const kimura = '木村さん', takada = '高田さん', ten = '店員', kanji = '幹事', uke = '受付係', shikai = '司会者', haha = '新婦の母';
+export default level({
+  id: '46-kekkon', chapter: 10, rate: 1.4, timer: 12, title: 'Đám cưới đồng nghiệp', titleJa: '披露宴に招かれる',
+  intro: 'Kimura cùng phòng sắp cưới và mời bạn dự 披露宴. Từ tấm thiệp hồi đáp, phong bì tới từng chữ trong lời chúc đều có quy tắc, và không ai nói trước cho bạn biết.',
+  missions: [main('reply', 'Hồi đáp thiệp mời đúng phép'), main('gift', 'Mừng đúng số tiền, đúng phong bì'), side('uketsuke', 'Làm đúng ở bàn tiếp khách'), side('speech', 'Phát biểu mà không phạm từ kiêng'), side('heifuku', 'Mặc đúng khi được dặn 平服')],
+  places: {
+    office: { theme: 'office', width: 2100, props: [prop('desk', 480), prop('window', 820), prop('plant', 1120), prop('desk', 1660), prop('clock', 1380)], npcs: [npc(kimura, 'student', 960), npc(takada, 'suitF', 1420)] },
+    room: { theme: 'room', width: 1900, props: [prop('window', 520, 'night'), prop('table', 960, ''), prop('clock', 1240), prop('sofa', 1500, '', { c: '#d98a9a' })] },
+    shop: { theme: 'shop', width: 2200, props: [prop('door', 240, '入口'), prop('shelf', 640, '祝儀袋', { id: 'fukuro', label: 'Kệ phong bì', c: '#d9603f' }), prop('shelf', 1080, '袱紗', { id: 'fukusa', label: 'Kệ khăn gói', c: '#7b6aa8' }), prop('counter', 1640, 'お会計', { w: 360, c: '#e05a7a', id: 'reji', label: 'Quầy thu ngân' })], npcs: [npc(ten, 'suitF', 1640, { behind: true })] },
+    hall: { theme: 'salon', width: 2500, props: [prop('counter', 620, '受付', { w: 340, c: '#c93a72', id: 'uketsuke', label: 'Bàn tiếp khách' }), prop('plant', 920), prop('table', 1300, ''), prop('window', 1560), prop('table', 1840, ''), prop('plant', 2300)], npcs: [npc(uke, 'suitF', 620, { behind: true }), npc(shikai, 'suit', 1060), npc(`${takada}（同席）`, 'suitF', 1560), npc(haha, 'grandma', 2110)] },
+  },
+  start: 'news',
+  scenes: {
+    news: scene('office', 825, kimura, '実は、来年の3月20日に式を挙げることになりまして。招待状は来週お送りしますが、ご返信は1か月前までにいただけると助かります。あ、二次会だけは別の幹事が仕切っていて、そちらの締め切りは2月10日なんです。', 'Thật ra tôi sẽ tổ chức đám cưới ngày 20/3 năm sau. Tuần sau tôi gửi thiệp, nhờ anh/chị hồi đáp trước đó 1 tháng. À, riêng tăng hai do người khác lo, hạn là 10/2.',
+      form('Ghi vào lịch.', [['披露宴の日', '3月20日/2月20日/2月10日', 0], ['披露宴の返信期限', '2月20日/2月10日/3月20日', 0], ['二次会の返信期限', '2月10日/2月20日/3月10日', 0]], [],
+        good('*Ghi đúng cả ba ngày', 'card', '1か月前 của 20/3 là 20/2. 二次会 do người khác tổ chức nên hạn riêng.', { notes: ['v-nijikai'] }), miss('*Ghi lẫn hai hạn', 'card', '披露宴: trả lời trước 1 tháng, tức 20/2. 二次会: 10/2.', { notes: ['v-nijikai'] }))),
+    card: scene('room', 820, '', '', '', { narr: 'Thiệp tới, kèm một tấm bưu thiếp hồi đáp. In sẵn 御出席・御欠席, 御芳名, và địa chỉ nhận ghi 「{木村|きむら} {健|けん} {行|ゆき}」.', ...form('Sửa tấm bưu thiếp thế nào?', [['御出席', '「{御|ご}」を2本線で消して「出席」を丸で囲む/「御出席」をそのまま丸で囲む/何も書かない', 0], ['御芳名', '「御芳」を消して名前を書く/「{御|ご}」だけ消して名前を書く/そのまま名前を書く', 0], ['宛名の「{行|ゆき}」', '「{行|ゆき}」を消して「様」と書く/「{行|ゆき}」を消して「御中」と書く/そのまま出す', 0]], [],
+      good('*Sửa đúng phép', 'message', '{御|ご}, 御芳 là kính ngữ họ dành cho bạn, để nguyên thành ra tự tôn mình lên. {行|ゆき} đổi thành 様 cho cá nhân; 御中 chỉ dùng cho tổ chức.', { completes: ['reply'], notes: ['l-henshin'] }), miss('*Còn sót một chỗ', 'fixcard', 'Gạch {御|ご} và cả 御芳 (芳 cũng là kính ngữ), đổi {行|ゆき} thành 様.', { notes: ['l-henshin'] })) }),
+    fixcard: scene('office', 1285, takada, 'ちょっと待って、それまだ出してないよね？「御芳名」は「{御|ご}」だけじゃなくて「芳」も敬語だから、2文字とも消すの。宛名も「{行|ゆき}」のままだと、相手を呼び捨てにしてるみたいになっちゃうよ。', 'Khoan, cậu chưa gửi chứ? Ở 御芳名 thì 芳 cũng là kính ngữ, phải gạch cả hai chữ. Chỗ người nhận để nguyên {行|ゆき} thì như gọi trống không người ta.', { completes: ['reply'], next: 'message' }),
+    message: scene('room', 820, '', '', '', { narr: 'Còn chừa một khoảng trống để viết lời nhắn.', ...ask('Viết gì?', [], [
+      good('ご結婚おめでとうございます　喜んで出席させていただきます', 'amount', 'Thiệp mừng thường không dùng dấu 、。 vì dấu câu gợi sự ngắt đoạn; thay bằng khoảng trắng.', { notes: ['p-yorokonde'] }),
+      odd('ご結婚、おめでとうございます。出席します。', 'amount', 'Nghĩa đúng, nhưng có 、。 (điều kiêng trong thiệp mừng) và 出席します hơi cụt.', { notes: ['p-yorokonde'] }),
+      miss('重ね重ねおめでとうございます　取り急ぎお返事まで', 'amount', '重ね重ね gợi cưới lần nữa, còn 取り急ぎ là "viết vội". Hai lỗi trong một dòng.', { notes: ['p-yorokonde'] })]) }),
+    amount: scene('office', 1285, takada, '木村くんのお祝い、いくら包む？課長は5万円って言ってたけど、あの人は上司だからね。私たち同僚は…ほら、割り切れる数は「別れる」につながるって言うでしょう。かといって、1万円じゃ料理代にも足りないし。', 'Cậu định mừng Kimura bao nhiêu? Trưởng phòng bảo 5 man, nhưng đó là sếp. Đồng nghiệp như mình thì... số chia đôi được người ta bảo là gợi chuyện chia ly. Mà 1 man thì chẳng đủ tiền cỗ.',
+      ask('Mừng bao nhiêu?', [], [
+        good('じゃあ、3万円にします。新札も用意しておかないと。', 'shop', 'Đồng nghiệp: 3 man là mức phổ biến nhất. Tiền mới cho thấy bạn đã chuẩn bị cho ngày vui.', { notes: ['l-goshugi', 'v-shinsatsu'] }),
+        odd('課長に合わせて、5万円にします。', 'shop', 'Không sai, nhưng ngang với sếp làm sếp khó xử và người nhận thấy nặng nợ.', { notes: ['l-goshugi', 'v-shinsatsu'] }),
+        miss('間を取って、4万円にします。', 'shop', '4 vừa là số chẵn vừa đọc giống {死|し}. Cô ấy vừa nhắc xong chuyện số chia đôi được.', { notes: ['l-goshugi', 'v-shinsatsu'] })])),
+    shop: scene('shop', 380, '', '', '', walk('Mua phong bì và khăn gói 袱紗 dùng được lâu dài. Đọc kỹ nhãn.', { reji: 'pay' }, { shop: true, need: 'Bạn chưa chọn gì cả.' })),
+    pay: scene('shop', 1500, ten, 'ありがとうございます。筆ペンはお持ちでいらっしゃいますか。弔事用の薄墨のものと、慶事用の濃い墨のものがございまして、よくお間違えになるものですから。', 'Cảm ơn quý khách. Quý khách có bút lông chưa ạ? Có loại mực nhạt cho việc buồn và loại mực đậm cho việc vui, nhiều người hay mua nhầm nên tôi xin hỏi.',
+      ask('Bạn đáp thế nào?', [], [
+        good('では、慶事用の濃いほうを1本お願いします。', 'write', '慶事 = việc vui: mực đậm. 弔事 = việc buồn: mực nhạt.', { cost: 330, notes: ['v-keiji'] }),
+        odd('ボールペンで書くので大丈夫です。', 'write', 'Viết được, nhưng phong bì mừng nên dùng bút lông hoặc bút dạ đậm.', { notes: ['v-keiji'] }),
+        miss('では、弔事用のほうを1本お願いします。', 'write', '弔事 là tang lễ. Mực nhạt trên phong bì cưới là chuyện lớn đấy.', { cost: 330, notes: ['v-keiji'] })], { pays: true })),
+    write: scene('room', 820, '', '', '', { narr: 'Đêm trước đám cưới. Ba tờ một man mới tinh, một chiếc 中袋.', ...form('Hoàn thiện phong bì.', [['中袋の金額', '{金|きん}　参萬圓/{金|きん}　{弐萬圓|にまんえん}/{金|きん}　{伍萬圓|ごまんえん}', 0], ['お札の向き', '肖像画が表側の上に来るように入れる/肖像画を伏せて下に入れる', 0], ['水引の下', '自分のフルネーム/新郎の名前', 0]], [],
+      good('*Đúng hết', 'dress', '{参|さん} là cách viết trang trọng của 三, khó sửa thành số khác. Bên việc buồn thì úp mặt chân dung xuống.', { completes: ['gift'], notes: ['v-nakabukuro'] }), miss('*Nhầm một chỗ', 'dress', '参萬圓 = 3 man. Mặt chân dung ngửa lên trên. Phía dưới 水引 ghi tên mình.', { completes: ['gift'], notes: ['v-nakabukuro'] })) }),
+    dress: scene('room', 1105, kanji, '二次会の幹事です。会場はカジュアルなレストランですので、皆さま平服でお越しください。会費は8000円、当日受付でお預かりします。なお、披露宴からそのままいらっしゃる方も多いです。', 'Tôi là người lo tăng hai. Địa điểm là nhà hàng thoải mái nên mời mọi người mặc 平服. Phí 8.000 yên, thu tại bàn tiếp khách. Nhiều người sẽ đi thẳng từ tiệc cưới sang.', { narr: 'Điện thoại rung: tin nhắn thoại.', ...ask('Bạn chọn đồ gì cho tăng hai?', [], [
+      good('*Áo vest và sơ mi, bớt trang trọng hơn lúc dự tiệc một chút', 'arrive', '平服 trong thiệp mời là "không cần lễ phục", tức vẫn lịch sự kiểu vest, váy nhã. Không phải đồ mặc hằng ngày.', { completes: ['heifuku'], notes: ['v-heifuku'] }),
+      odd('*Lễ phục đen, cà vạt trắng như ở tiệc chính', 'arrive', 'Hơi quá so với lời dặn 平服, nhưng không ai trách.', { completes: ['heifuku'], notes: ['v-heifuku'] }),
+      miss('*Áo thun, quần jean, vì 平服 là đồ thường ngày', 'jeans', 'Dịch từng chữ thì vậy. Nhưng trong lời mời, 平服 = 略礼装.', { notes: ['v-heifuku'] })]) }),
+    jeans: scene('office', 1285, takada, 'え、ジーンズで行くつもりだったの？「平服で」っていうのは「礼服じゃなくてもいい」って意味で、「普段着で」じゃないんだよ。私も新人の頃、それで一人だけ浮いちゃってさ。', 'Hả, cậu định mặc jean đi á? 平服で nghĩa là "không cần lễ phục", không phải "mặc đồ ở nhà". Hồi mới đi làm tôi cũng dính, lạc lõng mỗi mình.', { next: 'arrive' }),
+    arrive: scene('hall', 200, '', '', '', walk('Ngày cưới. Tới bàn tiếp khách.', { uketsuke: 'uketsuke' })),
+    uketsuke: scene('hall', 480, uke, '本日はお忙しい中お越しいただき、ありがとうございます。恐れ入りますが、こちらの芳名帳にお名前とご住所をご記入くださいませ。お席は、のちほど係の者がご案内いたします。', 'Cảm ơn anh/chị đã dành thời gian tới dự. Xin phiền ghi tên và địa chỉ vào sổ khách. Lát nữa nhân viên sẽ đưa anh/chị về chỗ.',
+      ask('Bạn làm gì trước?', [], [
+        good('*Nói 「本日はおめでとうございます」, mở 袱紗, xoay mặt chữ về phía họ rồi đưa phong bì bằng hai tay', 'request', 'Chúc mừng, lấy phong bì ra khỏi 袱紗 ngay tại chỗ, xoay cho người nhận đọc được. Rồi mới ghi sổ.', { completes: ['uketsuke'], notes: ['v-fukusa'] }),
+        odd('*Đưa cả phong bì lẫn 袱紗 cho họ', 'request', '袱紗 là khăn của bạn, chỉ để giữ phong bì phẳng phiu. Lấy ra rồi mới đưa.', { notes: ['v-fukusa'] }),
+        miss('*Ghi sổ rồi đợi gặp chú rể để đưa tận tay', 'request', 'Tiền mừng gửi ở 受付. Chú rể hôm nay không có tay nào rảnh.', { notes: ['v-fukusa'] })])),
+    request: scene('hall', 925, shikai, 'グエン様でいらっしゃいますね。実は、友人代表のスピーチをお願いしていた方が、新幹線の遅れで間に合わないかもしれないと、先ほど連絡がございまして。大変急で恐縮ですが、乾杯のあとに1分ほど、お言葉を頂戴できませんでしょうか。', 'Anh/chị Nguyễn phải không ạ? Thật ra người bạn nhận phát biểu báo là có thể không kịp vì shinkansen trễ. Đột ngột thế này rất ngại, nhưng sau màn nâng ly, anh/chị nói đôi lời khoảng 1 phút được không ạ?',
+      ask('Bạn đáp thế nào?', [], [
+        good('私でよろしければ、喜んで。1分ほどでまとめます。', 'speech1', 'Nhận lời khiêm tốn, và nhắc lại đúng độ dài họ cần.', { notes: ['p-watashide'] }),
+        miss('分かりました。乾杯の音頭を取ればよろしいですね。', 'speech1', 'Họ nhờ phát biểu SAU khi nâng ly, không phải hô 乾杯.', { notes: ['p-watashide'] }),
+        miss('では、その方がお着きになるまで10分ほど話してつなぎます。', 'speech1', 'Họ xin 1 phút. Kéo dài làm vỡ lịch cả buổi tiệc.', { notes: ['p-watashide'] })])),
+    speech1: scene('hall', 1160, '', '', '', { narr: 'Micro trong tay, tám mươi người nhìn bạn.', ...order('Câu mở đầu.', 'ただいま/ご紹介に/あずかりました、/新郎の同僚の/グエンと/申します', [],
+      good('*Trôi chảy', 'speech2', 'ご紹介にあずかりました = được giới thiệu. あずかる (与る) là "được nhận", không phải 預かる (giữ hộ).', { notes: ['p-goshokai'] }), miss('*Đảo trật tự', 'speech2', 'ただいまご紹介にあずかりました、新郎の同僚のグエンと申します。', { notes: ['p-goshokai'] })) }),
+    speech2: scene('hall', 1160, '', '', '', { narr: 'Tới đoạn kỷ niệm.', ...ask('Kể chuyện nào, bằng lời nào?', [], [
+      good('入社して間もない頃、失敗して落ち込む私に、木村さんは「一緒に直そう」と言ってくださいました。', 'speech3', 'Một chuyện cụ thể, cho thấy con người chú rể, không có từ kiêng nào.', { completes: ['speech'], notes: ['v-imikotoba'] }),
+      miss('木村さんには、たびたび助けていただき、重ね重ね感謝しております。', 'speech3', 'たびたび, 重ね重ね là 重ね言葉, gợi chuyện cưới nhiều lần. Lời cảm ơn bình thường lại hóa kiêng kỵ.', { notes: ['v-imikotoba'] }),
+      miss('会社を辞めようとした私が今も続いているのは、木村さんが縁を切らずにいてくれたからです。', 'speech3', 'Ý thì cảm động, nhưng 辞める, 縁を切る là những từ tránh nhất trong đám cưới.', { notes: ['v-imikotoba'] })]) }),
+    speech3: scene('hall', 1160, '', '', '', cloze('Câu kết.', 'お二人が末永く、笑顔の絶えない家庭を＿＿ことを、心よりお祈り申し上げます。', [], [
+      good('築かれる', 'cake', '家庭を築く = xây dựng gia đình; 築かれる là thể kính ngữ.', { notes: ['p-suenagaku'] }),
+      miss('終えられる', 'cake', '終える = kết thúc. Từ kiêng số một.', { notes: ['p-suenagaku'] }),
+      miss('繰り返される', 'cake', '繰り返す = lặp lại. Lập gia đình thì một lần là đủ.', { notes: ['p-suenagaku'] })])),
+    cake: scene('hall', 1425, `${takada}（同席）`, 'スピーチ、よかったよ。気がついた？司会の人、「ケーキを切る」じゃなくて「ケーキ入刀」って言ってたでしょう。ああやって縁起の悪い言葉を言い換えるの。じゃあ、披露宴が終わるときは、何て言うと思う？', 'Phát biểu hay lắm. Cậu để ý không? Người dẫn không nói "cắt bánh" mà nói ケーキ入刀. Họ đổi từ xui thành từ khác vậy đó. Thế khi tiệc kết thúc thì nói gì?',
+      ask('Bạn đoán.', [], [
+        good('「お開き」ですね。', 'mother', 'お開きにする: thay cho 終わる, 閉じる. Dùng cả ở tiệc công ty.', { notes: ['v-ohiraki'] }),
+        miss('「解散」ですね。', 'mother', '解散 = giải tán, ai về nhà nấy. Đúng thứ cần tránh.', { notes: ['v-ohiraki'] }),
+        miss('「中締め」ですね。', 'mother', '中締め là chốt giữa chừng ở tiệc rượu, sau đó còn ngồi tiếp. Không phải lời thay cho 終わる.', { notes: ['v-ohiraki'] })])),
+    mother: scene('hall', 1975, haha, '本日は、遠いところをありがとうございました。何かと行き届かない点もあったかと存じますが、どうかお許しくださいませ。娘もまだまだ至らないところばかりですので、これからもどうぞよろしくお願いいたします。', 'Cảm ơn anh/chị đã lặn lội tới dự. Chắc có nhiều chỗ chưa chu đáo, mong bỏ qua cho. Con gái tôi còn nhiều thiếu sót, mong được giúp đỡ về sau.',
+      ask('Bạn đáp lời mẹ cô dâu.', [], [
+        good('とんでもないです。心温まる披露宴でした。本日は誠におめでとうございます。', 'fin', 'Lời khiêm tốn thì phủ nhận nhẹ, rồi khen và chúc. Không bao giờ đồng ý với phần khiêm tốn.', { notes: ['p-yukitodokanai'] }),
+        odd('いえいえ、お疲れ様でした。', 'fin', 'Không vô lễ, nhưng お疲れ様 là lời dành cho đồng nghiệp sau giờ làm.', { notes: ['p-yukitodokanai'] }),
+        miss('はい、これから一緒に直していきましょう。', 'fin', '行き届かない, 至らない chỉ là lời khiêm tốn. Vừa rồi bạn đã xác nhận con gái bà có lỗi.', { notes: ['p-yukitodokanai'] })])),
+    fin: scene('hall', 1975, haha, 'まあ、ご丁寧に。木村さんは、いいお仲間に恵まれましたねえ。どうぞ、お気をつけてお帰りくださいね。', 'Ôi, lịch sự quá. Kimura có được đồng nghiệp tốt thật. Anh/chị về cẩn thận nhé.', { narr: 'Ngoài cửa, Kimura cúi đầu với bạn lâu hơn mọi người khác một nhịp.', end: true }),
+  },
+  items: {
+    musubikiri: item('fukuro', 'paper', '#c93a3a', '寿', '結び切りの祝儀袋', '紅白10本・結び切り\nご結婚のお祝いに', 'Dây 水引 thắt nút chết, dùng cho cưới', 440, 'good', '結び切り: nút không gỡ được, mong chỉ một lần trong đời.', { one: true, notes: ['v-mizuhiki'] }),
+    chomusubi: item('fukuro', 'paper', '#e8903c', '御祝', '花結びの祝儀袋', '紅白5本・花結び\nご出産・ご入学などのお祝いに', 'Dây 水引 thắt nơ, dùng cho sinh con, nhập học', 330, 'miss', 'Nơ thì tháo ra buộc lại được: hợp với việc vui muốn lặp lại, không hợp đám cưới.', { one: true, notes: ['v-mizuhiki'] }),
+    murasaki: item('fukusa', 'pack', '#7b5aa8', '紫', '紫の袱紗', '慶弔両用\nポリエステル100%', 'Khăn tím, dùng cả việc vui lẫn việc buồn', 1320, 'good', '慶弔両用 = dùng được cho cả hai. Một chiếc là đủ cả đời.', { one: true, notes: ['v-fukusa'] }),
+    hai: item('fukusa', 'pack', '#8a8f9c', '灰', '灰色の袱紗', '弔事用\nポリエステル100%', 'Khăn xám, dùng cho việc buồn', 1100, 'miss', '弔事用 = chỉ dùng cho tang lễ.', { one: true, notes: ['v-fukusa'] }),
+  },
+  spare: 330,
+  notes: {
+    'v-nijikai': vocab('披露宴／二次会', 'Tiệc cưới chính / tăng hai, thường do bạn bè tổ chức và thu 会費 riêng.'),
+    'l-henshin': { ...life('Thiệp hồi đáp', 'Gạch {御|ご} và 御芳 bằng hai vạch, thêm vài chữ chúc mừng. Người nhận đang ghi {行|ゆき} thì đổi thành 様.', 'https://www.zengokyo.or.jp/manner/wedding/'), checkedAt: '2026-12-23' },
+    'p-yorokonde': phrase('喜んで出席させていただきます', 'Nhận lời dự. Thiệp mừng thường tránh dấu 、。.'),
+    'l-goshugi': { ...life('Tiền mừng cưới', 'Khảo sát năm 2023 của hiệp hội 冠婚葬祭: với đồng nghiệp, mức phổ biến nhất là 30.000 yên, trung bình 31.696 yên. Số chẵn như 4 man, 6 man nên tránh.', 'https://www.zengokyo.or.jp/other-activity/report/wedding-gifts/result/'), checkedAt: '2026-12-23' },
+    'v-shinsatsu': vocab('新札', 'Tờ tiền mới. Dùng cho việc vui; việc buồn thì tránh.'),
+    'v-mizuhiki': vocab('水引：結び切り／花結び', 'Dây trang trí phong bì: nút chết (cưới, tang) / nơ (sinh con, nhập học).'),
+    'v-keiji': vocab('慶事／弔事', 'Việc vui / việc buồn. Mực đậm / mực nhạt.'),
+    'v-nakabukuro': vocab('中袋', 'Phong bì trong, ghi số tiền bằng chữ 大字: 壱, 弐, {参|さん}, 伍.'),
+    'v-heifuku': vocab('平服', 'Trong lời mời: không cần lễ phục, nhưng vẫn lịch sự.'),
+    'v-fukusa': vocab('袱紗', 'Khăn gói phong bì. Tím dùng được cả việc vui và việc buồn.'),
+    'p-watashide': phrase('私でよろしければ、喜んで', 'Nhận lời một cách khiêm tốn.'),
+    'p-goshokai': phrase('ただいまご紹介にあずかりました〇〇と申します', 'Mở đầu bài phát biểu sau khi được giới thiệu.'),
+    'v-imikotoba': vocab('忌み言葉／重ね言葉', 'Từ kiêng: 切る, 別れる, 終わる / từ lặp: 重ね重ね, たびたび.'),
+    'p-suenagaku': phrase('末永くお幸せに', 'Chúc hạnh phúc lâu dài.'),
+    'v-ohiraki': vocab('お開き', 'Cách nói tránh của "kết thúc" ở tiệc.'),
+    'p-yukitodokanai': phrase('行き届かない点もあったかと存じますが', 'Lời khiêm tốn của chủ tiệc. Đáp: とんでもないです.'),
+  },
+});

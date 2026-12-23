@@ -60,6 +60,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 
 .who { display: inline-block; background: var(--teal); color: #fff; font-weight: 700; font-size: 14px; padding: 1px 12px; border-radius: 10px; margin-bottom: 6px; }
 .line { font-size: 21px; line-height: 1.9; margin-bottom: 4px; }
+.line.long { font-size: 18px; line-height: 1.8; }
 .listen { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 18px; margin: 4px 0 8px; }
 .bars { display: inline-flex; align-items: center; gap: 4px; height: 30px; }
 .bars i { width: 5px; height: 7px; border-radius: 3px; background: var(--teal); }
@@ -119,6 +120,7 @@ table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nu
 dl { margin: 0; } dl div + div { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; } dt { font-weight: 600; font-size: 18px; } dd { margin: 0; } small { font-size: 14px; color: var(--soft); } a { color: #1f5f9e; }
 
 @media (max-width: 640px) {
+  .line.long { font-size: 16px; line-height: 1.75; max-height: 21dvh; overflow-y: auto; } .dock:not(.tall):not(.title) { max-height: 74dvh; }
   .shelf { grid-template-columns: 1fr; gap: 8px; }
   .shelf:not(.plain) article { display: grid; grid-template-columns: 92px 1fr auto; column-gap: 10px; text-align: left; align-items: center; }
   .shelf:not(.plain) svg { grid-row: 1 / 3; height: 72px; } .shelf:not(.plain) .label { grid-column: 2 / 4; place-content: start; margin: 0; }

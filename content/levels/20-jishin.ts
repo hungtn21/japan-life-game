@@ -3,7 +3,7 @@ import { ask, cloze, form, good, level, life, main, miss, npc, odd, order, phras
 const tv = '防災放送', rei = '119番', sato = '佐藤さん', tai = '救急隊員', kakari = '避難所係';
 export default level({
   id: '20-jishin', chapter: 4, rate: 1.25, timer: 12, title: 'Đêm động đất', titleJa: '地震と119番',
-  intro: 'Màn cuối. 22:14, bạn đang rửa bát thì điện thoại rú lên. Không có gợi ý, thời gian rất ngắn. Bạn ở 本町2-5-8 さくら荘 202号室, gần công viên Honmachi.',
+  intro: '22:14, bạn đang rửa bát thì điện thoại rú lên. Không có gợi ý, thời gian rất ngắn. Bạn ở 本町2-5-8 さくら荘 202号室, gần công viên Honmachi.',
   missions: [main('safe', 'Bảo vệ được bản thân'), main('call', 'Gọi được cấp cứu cho hàng xóm'), side('evac', 'Sơ tán đúng cách'), side('help', 'Giúp được người khác'), side('rule', 'Hiểu quy tắc nơi trú ẩn'), side('contact', 'Báo tin cho gia đình')],
   places: {
     room: { theme: 'room', width: 2000, props: [prop('window', 480, 'night', { id: 'window', label: 'Cửa sổ' }), prop('shelf', 760, '本', { id: 'shelf', label: 'Kệ sách', c: '#a07a5c' }), prop('table', 1080, '', { id: 'table', label: 'Bàn' }), prop('door', 1600, '', { id: 'door', label: 'Cửa ra vào' }), prop('clock', 1340)] },
@@ -43,7 +43,7 @@ export default level({
       good('*Bấm 171, rồi 1 để thu lời nhắn, nhập số điện thoại', 'record', '1 = 録音 (thu), 2 = 再生 (nghe). Người nhà nghe bằng cách nhập cùng số đó.', { spot: 'phone', completes: ['contact'], notes: ['l-171'] }), miss('*Bấm 171, rồi 2 để thu lời nhắn', 'record', '2 là nghe lại (再生). Thu là 1 (録音).', { spot: 'phone', notes: ['l-171'] }), miss('*Gọi 119 nhờ nhắn hộ', 'record', '119 chỉ dành cho cấp cứu. Lúc này họ đang quá tải.', { notes: ['l-171'] })]) }),
     record: scene('shelter', 1350, '', '', '', { narr: 'Bạn có 30 giây để thu âm.', ...cloze('Nhắn lại.', 'グエンです。＿＿です。本町小学校に避難しています。', [], [
       good('無事', 'fin', '無事 (ぶじ) = bình an. Tên, tình trạng, đang ở đâu: ba điều người nhà cần nhất.', { notes: ['p-buji'] }), miss('有事', 'fin', '有事 = lúc có biến. Ngược hẳn ý!', { notes: ['p-buji'] }), miss('大事', 'fin', '大事 = quan trọng / nghiêm trọng. Người nhà sẽ hoảng.', { notes: ['p-buji'] })]) }),
-    fin: scene('shelter', 900, sato, 'あなたがいてくれて、本当によかった。…もう、立派なここの住人ね。', 'May mà có cậu ở đó. ...Giờ thì đúng là người của khu này rồi.', { narr: 'Hai ngày sau, Sato từ bệnh viện về, chống nạng, cười. Bạn nhớ lại đêm đầu tiên ở conbini, khi còn chưa nghe ra câu "温めますか". Đường dài thật. Và bạn đã đi hết.', end: true }),
+    fin: scene('shelter', 900, sato, 'あなたがいてくれて、本当によかった。…もう、立派なここの住人ね。', 'May mà có cậu ở đó. ...Giờ thì đúng là người của khu này rồi.', { narr: 'Hai ngày sau, Sato từ bệnh viện về, chống nạng, cười. Bạn nhớ lại đêm đầu tiên ở conbini, khi còn chưa nghe ra câu "温めますか". Bạn không còn là người mới nữa rồi. Và chuyện sống ở đây thì vẫn còn dài.', end: true }),
   },
   notes: {
     'v-sokuho': vocab('緊急地震速報／揺れ', 'Cảnh báo động đất khẩn / rung lắc. Nghe là che đầu ngay.'),

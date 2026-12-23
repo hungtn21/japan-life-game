@@ -23,6 +23,10 @@ const Tower = ({ c, w = 80, h = 210, night, ...at }: At & { c: string; w?: numbe
 );
 const Lantern = (at: At) => <Put {...at}><path d="M0 -92 V-66" stroke="#4a2b3f" strokeWidth="4" /><rect x="-13" y="-70" width="26" height="8" rx="3" fill="#4a2b3f" /><ellipse cy="-34" rx="27" ry="31" fill="#ff6b4a" /><path d="M-25 -44 h50 M-27 -32 h54 M-24 -20 h48" stroke="#c93f26" strokeWidth="2.5" /><rect x="-13" y="-8" width="26" height="8" rx="3" fill="#4a2b3f" /></Put>;
 const Fuji = ({ c, ...at }: At & { c: string }) => <Put {...at}><path d="M-330 0 Q-130 -60 -58 -240 Q0 -262 58 -240 Q130 -60 330 0z" fill={c} /><path d="M-92 -168 Q-70 -206 -58 -240 Q0 -262 58 -240 Q70 -206 92 -168 l-30 -16 l-26 30 l-34 -28 l-32 30 l-26 -32z" fill="#fff" /></Put>;
+const Rain = () => <g stroke="#dcecff" strokeWidth="4" strokeLinecap="round" opacity=".55">{each(60, i => <path d={`M${(i * 211) % 1200} ${(i * 89) % 420} l-10 30`} />)}</g>;
+const Cross = (at: At) => <Put {...at}><ellipse cy="2" rx="100" ry="10" fill="#0002" /><rect x="-90" y="-150" width="180" height="150" rx="10" fill="#fff" />{each(8, i => <rect x={-76 + (i % 4) * 40} y={-78 + Math.floor(i / 4) * 36} width="30" height="24" rx="4" fill="#9fdcf0" />)}<rect x="-34" y="-196" width="68" height="68" rx="16" fill="#ff6f91" /><path d="M-8 -184 h16 v14 h14 v16 h-14 v14 h-16 v-14 h-14 v-16 h14z" fill="#fff" /></Put>;
+const Umbrella = ({ c, ...at }: At & { c: string }) => <Put {...at}><path d="M0 -90 V-10 q0 14 14 14" stroke="#4a2b3f" strokeWidth="6" fill="none" strokeLinecap="round" /><path d="M-62 -64 Q-50 -124 0 -126 Q50 -124 62 -64 q-15 -14 -31 0 q-15 -14 -31 0 q-15 -14 -31 0 q-16 -14 -31 0z" fill={c} /></Put>;
+const Pine = (at: At) => <Put {...at}><ellipse cy="2" rx="44" ry="8" fill="#0002" /><rect x="-7" y="-30" width="14" height="30" fill="#7a5242" />{each(3, i => <path d={`M${-50 + i * 9} ${-24 - i * 34} L0 ${-92 - i * 30} L${50 - i * 9} ${-24 - i * 34}z`} fill={['#3d8f7a', '#4aa389', '#5bb79a'][i]} />)}<path d="M-16 -126 L0 -152 L16 -126 q-8 -7 -16 0 q-8 -7 -16 0z" fill="#fff" /></Put>;
 const Hill = ({ y, c, k }: { y: number; c: string; k: number }) => <path d={`M0 ${y} Q${180 + k} ${y - 90} 420 ${y - 20} T820 ${y - 26} T1200 ${y - 50} V900 H0z`} fill={c} />;
 
 /** Phong cảnh của từng chương, khung 1200 x 800; màn hẹp chỉ thấy khoảng giữa (x từ 400 tới 800). */
@@ -52,5 +56,39 @@ export const SCENES: ReactNode[] = [
     <path d="M905 470 L950 130 L995 470z" fill="#ff6b5a" /><path d="M922 340 h56 M914 400 h72 M934 250 h32" stroke="#fff" strokeWidth="9" /><path d="M950 130 v-60" stroke="#ff6b5a" strokeWidth="7" />
     <Hill y={480} c="#453f8c" k={40} /><Hill y={620} c="#3a3579" k={-60} /><Hill y={750} c="#312c69" k={90} />
     <Shop x={170} y={660} s={1.4} c="#7a5bd6" t="面接" /><Torii x={1060} y={730} s={1.4} />{each(5, i => <Lantern x={250 + i * 175} y={i % 2 ? 790 : 770} s={0.9} />)}
+  </>,
+  <>
+    <circle cx="390" cy="160" r="62" fill="#fff6cf" /><Cloud x={820} y={120} /><Cloud x={120} y={210} s={1.2} />
+    {each(13, i => <Tower x={40 + i * 95} y={440} w={84} h={170 + ((i * 61) % 170)} c={i % 2 ? '#e9b0a0' : '#f4c6b2'} />)}
+    <Hill y={450} c="#b9d98a" k={30} /><Hill y={600} c="#9fcb74" k={-50} /><Hill y={740} c="#86bb60" k={70} />
+    <Tower x={130} y={640} s={1.4} h={250} c="#5f86c9" /><Tower x={1040} y={620} s={1.4} h={240} c="#d9744f" /><Shop x={960} y={780} s={1.2} c="#3f6fb5" t="会社" /><Tree x={300} y={760} s={1.4} c="#6fb45a" d="#5aa04a" /><Tree x={770} y={560} s={0.8} c="#6fb45a" d="#5aa04a" />
+  </>,
+  <>
+    <Cloud x={460} y={140} s={0.9} /><Cloud x={980} y={170} s={1.3} />
+    <Hill y={340} c="#ffe49a" k={-40} /><Hill y={530} c="#f8d274" k={90} /><Hill y={710} c="#ecbe55" k={-20} />
+    <Shop x={180} y={500} s={1.4} c="#8a6bc9" t="区役所" /><Shop x={1020} y={560} s={1.4} c="#2f8f9e" t="税務署" /><Shop x={210} y={780} s={1.2} c="#cf5a4a" t="入管" /><Tree x={890} y={380} s={1.1} c="#ffc531" d="#eaa81c" /><Tree x={1120} y={760} s={1.6} c="#ffc531" d="#eaa81c" /><Tree x={440} y={420} s={0.8} c="#ffc531" d="#eaa81c" /><Tree x={760} y={720} s={0.8} c="#ffc531" d="#eaa81c" />
+  </>,
+  <>
+    <Cloud x={740} y={130} /><Cloud x={200} y={170} s={1.3} /><Cloud x={1090} y={210} />
+    <Hill y={350} c="#ffd3dd" k={50} /><Hill y={530} c="#d9f0c0" k={-70} /><Hill y={710} c="#bfe6a4" k={40} />
+    <Cross x={190} y={530} s={1.4} /><Shop x={1010} y={590} s={1.4} c="#ff9d3c" t="保育園" /><Shop x={960} y={790} s={1.2} c="#4f9bd9" t="小学校" /><Tree x={90} y={760} s={1.6} c="#ff9fc0" d="#f783aa" /><Tree x={330} y={740} s={1.3} c="#8fd07a" d="#76bd62" /><Tree x={850} y={420} s={1} c="#ff9fc0" d="#f783aa" />
+  </>,
+  <>
+    <Rain /><Cloud x={450} y={110} s={1.1} /><Cloud x={800} y={160} s={1.2} /><Cloud x={150} y={140} s={1.5} /><Cloud x={1080} y={120} s={1.4} />
+    {each(13, i => <Tower night x={40 + i * 95} y={430} w={80} h={120 + ((i * 47) % 120)} c={i % 2 ? '#6f86a8' : '#7f97b8'} />)}
+    <Hill y={430} c="#5f9a94" k={10} /><Hill y={590} c="#4f8984" k={100} /><Hill y={740} c="#417873" k={-50} />
+    <Shop x={180} y={640} s={1.4} c="#36558f" t="交番" /><Umbrella x={1000} y={600} s={1.5} c="#ff7a5c" /><Umbrella x={300} y={780} s={1.2} c="#ffc93c" /><Umbrella x={800} y={740} s={0.8} c="#66c7e8" /><Pine x={1120} y={760} s={1.6} /><Pine x={90} y={780} s={1.4} />
+  </>,
+  <>
+    <circle cx="760" cy="230" r="86" fill="#ffe9b8" /><circle cx="760" cy="230" r="130" fill="#ffe9b8" opacity=".3" />
+    {each(13, i => <Tower night x={40 + i * 95} y={520} w={86} h={220 + ((i * 83) % 200)} c={i % 2 ? '#8a4f8f' : '#a05f9c'} />)}
+    <Hill y={530} c="#6d3f7c" k={-30} /><Hill y={660} c="#5c3370" k={80} /><Hill y={770} c="#4c2963" k={0} />
+    <Tower night x={140} y={720} s={1.5} h={250} c="#c05a7a" /><Tower night x={1060} y={730} s={1.5} h={260} c="#5a5fb8" />{each(4, i => <Lantern x={300 + i * 200} y={i % 2 ? 790 : 765} s={0.8} />)}
+  </>,
+  <>
+    <circle cx="350" cy="130" r="58" fill="#ff8f6b" /><circle cx="350" cy="130" r="92" fill="#ffd9c4" opacity=".4" />
+    <Fuji x={600} y={420} s={1.35} c="#7f9bd6" /><Cloud x={260} y={260} s={1.3} /><Cloud x={980} y={240} s={1.2} />
+    <Hill y={410} c="#f4f9ff" k={40} /><Hill y={570} c="#e2eefb" k={-60} /><Hill y={730} c="#cfe1f5" k={70} />
+    <Torii x={190} y={580} s={1.6} /><Pine x={320} y={470} s={1.2} /><Pine x={900} y={460} s={1.3} /><Pine x={1090} y={600} s={1.8} /><Pine x={110} y={770} s={1.7} /><Pine x={430} y={760} s={0.9} /><Shop x={960} y={780} s={1.3} c="#c9486a" t="わが家" />
   </>,
 ];

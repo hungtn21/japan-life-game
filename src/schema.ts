@@ -120,7 +120,7 @@ const note = z.object({
 
 export const levelSchema = z.object({
   id: z.string(),
-  chapter: z.number().int().min(1).max(4),
+  chapter: z.number().int().min(1).max(10),
   /** Tốc độ giọng đọc. */
   rate: z.number().default(1),
   /** Số giây để trả lời sau khi nghe xong. Bỏ trống: không giới hạn. */

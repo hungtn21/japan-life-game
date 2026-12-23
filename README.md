@@ -1,6 +1,6 @@
 # 日本生活クエスト
 
-Game web giúp người Việt (khoảng N3) làm quen với cuộc sống ở Nhật: 20 màn, mỗi màn là một tình huống thật. **Trải nghiệm trước, bài học sau.**
+Game web giúp người Việt (khoảng N3) làm quen với cuộc sống ở Nhật: 50 màn, mỗi màn là một tình huống thật. **Trải nghiệm trước, bài học sau.**
 
 ```bash
 npm install

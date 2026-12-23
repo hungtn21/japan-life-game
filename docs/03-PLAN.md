@@ -10,7 +10,7 @@
 | Nội dung | Mỗi màn một file trong `content/levels/`, viết bằng các hàm ngắn của `_dsl.ts`, kiểm tra bằng Zod | Thêm màn không sửa code, sai cấu trúc báo lỗi ngay |
 | Lưu trữ | localStorage | Dữ liệu nhỏ, không cần máy chủ |
 | Giọng đọc | Web Speech API | Miễn phí; chất lượng tùy thiết bị, máy không có giọng Nhật thì ẩn nút |
-| Hình ảnh | Minh họa phẳng vẽ bằng SVG | Nét ở mọi cỡ màn hình, không cần file ảnh, dùng lại nhân vật cho màn mới |
+| Hình ảnh | Cảnh 3D dựng từ khối đơn giản bằng three.js; món đồ và bản đồ chọn màn vẽ bằng SVG | Không cần file ảnh hay mô hình, dùng lại nhân vật và đồ vật cho màn mới |
 
 Lưu ý: máy đang có Node 20.18.3. Vite 7 trở lên cần Node 20.19+, nên dự án đang dùng Vite 6.
 
@@ -27,9 +27,11 @@ japan-life-game/
    ├─ schema.ts        # định nghĩa và kiểm tra cấu trúc màn
    ├─ engine.ts        # chạy cảnh, rẽ nhánh, tính sao (không dính giao diện)
    ├─ world.tsx        # nhân vật, món đồ, cảnh conbini
-   ├─ scenery.tsx      # 11 kiểu bối cảnh và đồ vật dùng chung
+   ├─ three/           # cảnh 3D (three.js): kit = ghép khối, figure = nhân vật, props = đồ vật,
+   │                   #   shops = conbini và phòng trọ, world = dựng bối cảnh, view = camera, đi lại, bấm chọn
+   ├─ LevelMap.tsx     # bản đồ chọn màn; map-scenery.tsx là hình nền từng chương
    ├─ ja.tsx           # hiện chữ Nhật kèm furigana
-   ├─ Stage.tsx        # di chuyển nhân vật, camera
+   ├─ Stage.tsx        # nối React với cảnh 3D: nhãn, phím
    ├─ App.tsx          # các màn hình
    ├─ store.ts         # lưu/đọc tiến độ
    └─ speech.ts        # giọng đọc
@@ -107,5 +109,5 @@ Chạy: `npm run dev` · Kiểm tra: `npm test` · Đóng gói: `npm run build`
 
 1. **Người chơi**: người Việt, trình độ khoảng N3.
 2. **Nền tảng**: web.
-3. **Phong cách hình**: đã thử pixel art, chuyển sang minh họa phẳng. Bản pixel cũ lưu ở `archive/pixel-ui/`.
+3. **Phong cách hình**: đã thử pixel art, chuyển sang minh họa phẳng. Bản pixel cũ lưu ở `archive/pixel-ui/`. Ngày 23/12/2026 đổi cảnh trong màn sang 3D (three.js) và làm lại màn chọn level thành bản đồ đường đi.
 4. **Độ khó**: lời nhân viên chỉ nghe, không hiện chữ. Nghe lại tốn tiền.
